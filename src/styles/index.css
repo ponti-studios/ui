@@ -81,10 +81,10 @@
   /* The tinted error surface: alert backgrounds and inline problem chips,
    * where --color-destructive would be too loud as a fill. */
   --color-destructive-subtle: var(--destructive-subtle);
-  /* Distinct from --color-destructive: that pairs with white for solid
-   * backgrounds (buttons, badges) and is the same value in both themes.
-   * This pairs with the page background for standalone text (error
-   * messages, alert copy) and must differ per theme to stay AA-compliant. */
+  /* Standalone destructive text (error messages, alert copy). In the sand
+   * identity the danger ink clears AA on every surface in both themes, so
+   * --text-destructive aliases --destructive. Keep the two roles distinct:
+   * an identity whose fill colour fails AA as text sets them apart. */
   --color-destructive-text: var(--text-destructive);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);

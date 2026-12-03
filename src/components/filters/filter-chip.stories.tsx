@@ -3,14 +3,24 @@ import { expect, fn, userEvent, within } from "storybook/test";
 
 import { FilterChip } from "./filter-chip";
 
-const meta = { title: "Filters/FilterChip", component: FilterChip, tags: ["autodocs"] } satisfies Meta<typeof FilterChip>;
+const meta = {
+  title: "Filters/FilterChip",
+  component: FilterChip,
+  tags: ["autodocs"],
+} satisfies Meta<typeof FilterChip>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = { args: { label: "Active", onRemove: () => {} } };
 
 export const SortChip: Story = {
-  args: { label: "Created date", onRemove: () => {}, onClick: () => {}, variant: "sort", direction: "desc" },
+  args: {
+    label: "Created date",
+    onRemove: () => {},
+    onClick: () => {},
+    variant: "sort",
+    direction: "desc",
+  },
 };
 
 export const RemoveInteraction: Story = {

@@ -4,7 +4,7 @@ PNPM ?= pnpm
 STYLE_DICTIONARY := $(PNPM) exec style-dictionary
 VITEST := $(PNPM) exec vitest --run --config vitest.config.ts
 
-.PHONY: check build test test-consumers storybook format
+.PHONY: check build test test-consumers storybook format format-check
 
 build:
 	$(STYLE_DICTIONARY) build --config src/styles/tokens/style-dictionary.foundations.json
@@ -18,12 +18,15 @@ build:
 	$(PNPM) exec vite build --config vite.library.config.ts
 	$(PNPM) exec tsc --noEmit
 	$(PNPM) exec tsc --project tsconfig.build.json
+	# Metro resolves the mark at bundle time, so the asset ships beside the code.
+	mkdir -p dist/native/assets && cp -R src/native/assets/. dist/native/assets/
 	$(PNPM) exec node registry/scripts/build-registry.mjs
 
 check: build
 	$(PNPM) exec node src/styles/tokens/scripts/check-foundations.mjs
 	$(PNPM) exec node src/styles/tokens/scripts/check-source.mjs
 	$(PNPM) exec oxlint src
+	$(PNPM) exec oxfmt src --check
 	$(PNPM) exec node registry/scripts/build-registry.mjs --check
 
 test-consumers: build

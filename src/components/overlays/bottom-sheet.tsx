@@ -156,9 +156,7 @@ export function BottomSheet({
       aria-label={label}
       className={cn("flex flex-col overflow-hidden", className)}
       style={{
-        transform: expanded
-          ? `translateY(${currentY}px)`
-          : `translateY(calc(100% - ${peek}px))`,
+        transform: expanded ? `translateY(${currentY}px)` : `translateY(calc(100% - ${peek}px))`,
         transition: isDragging.current
           ? "none"
           : reduceMotion

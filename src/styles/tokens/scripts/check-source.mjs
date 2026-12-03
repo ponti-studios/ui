@@ -33,11 +33,18 @@ for (const file of sourceFiles) {
     // Native styles address semantic color tokens through bracket notation;
     // these are token lookups, not the deprecated utility classes.
     if (check.name === "legacy semantic utility classes") {
-      let tokenSource = source.replace(/\[\s*["'](?:bg-canvas|border-default)["']\s*\]/g, "__semantic_token_access__");
+      let tokenSource = source.replace(
+        /\[\s*["'](?:bg-canvas|border-default)["']\s*\]/g,
+        "__semantic_token_access__",
+      );
       if (file.endsWith("color-systems.stories.tsx")) {
-        tokenSource = tokenSource.replace(/token:\s*"(?:bg-canvas|border-default)"/g, 'token: "__token-name__"');
+        tokenSource = tokenSource.replace(
+          /token:\s*"(?:bg-canvas|border-default)"/g,
+          'token: "__token-name__"',
+        );
       }
-      if (check.pattern.test(tokenSource)) failures.push(`${check.name}: ${relative(sourceDirectory, file)}`);
+      if (check.pattern.test(tokenSource))
+        failures.push(`${check.name}: ${relative(sourceDirectory, file)}`);
       continue;
     }
     if (check.pattern.test(source))

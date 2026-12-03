@@ -25,7 +25,13 @@ export type UiMessageKey =
 
 const UiMessagesContext = createContext<UiMessages>({});
 
-export function UiTextProvider({ children, messages }: { children: ReactNode; messages: UiMessages }) {
+export function UiTextProvider({
+  children,
+  messages,
+}: {
+  children: ReactNode;
+  messages: UiMessages;
+}) {
   return <UiMessagesContext.Provider value={messages}>{children}</UiMessagesContext.Provider>;
 }
 

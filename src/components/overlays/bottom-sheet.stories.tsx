@@ -68,7 +68,10 @@ export const CollapseRemovesContentFromTabOrder: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Collapse panel" }));
-    await expect(canvas.getByRole("button", { name: "Expand panel" })).toHaveAttribute("aria-expanded", "false");
+    await expect(canvas.getByRole("button", { name: "Expand panel" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
     await expect(canvas.getByText("Panel action").parentElement).toHaveAttribute("inert");
   },
 };

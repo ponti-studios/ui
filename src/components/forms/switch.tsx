@@ -31,7 +31,9 @@ function Switch({
         data-size={size}
         className={cn(
           "pointer-events-none block rounded-full bg-background shadow-sm ring-1 ring-border/5 transition-transform duration-150 ease-out",
-          size === "default" ? "size-4 data-checked:translate-x-3" : "size-3 data-checked:translate-x-2",
+          size === "default"
+            ? "size-4 data-checked:translate-x-3"
+            : "size-3 data-checked:translate-x-2",
         )}
       />
     </SwitchPrimitive.Root>

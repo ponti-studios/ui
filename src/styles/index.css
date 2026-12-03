@@ -78,6 +78,9 @@
   --color-accent-text: var(--text-accent);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  /* The tinted error surface: alert backgrounds and inline problem chips,
+   * where --color-destructive would be too loud as a fill. */
+  --color-destructive-subtle: var(--destructive-subtle);
   /* Distinct from --color-destructive: that pairs with white for solid
    * backgrounds (buttons, badges) and is the same value in both themes.
    * This pairs with the page background for standalone text (error

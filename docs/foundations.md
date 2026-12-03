@@ -65,6 +65,7 @@ Screen code references the token name, never a hex value.
 - `--destructive` — Destructive action backgrounds and error indicators.
 - `--destructive-foreground` — Text and icons on `--destructive` fills.
 - `--text-destructive` — Standalone destructive text (no background fill). AA-compliant per theme.
+- `--destructive-subtle` — Tinted error surface: alert backgrounds and problem chips, where `--destructive` would be too loud as a fill. Added because the auth surfaces needed an error background distinct from both the page and the solid fill; it resolves to `#F6DDD9` light / `#2E1B18` dark and pairs with `--text-destructive`.
 - `--success` — Success state. Positive indicators, confirmed actions.
 - `--warning` — Warning state. Caution indicators, attention flags.
 - `--text-success` — Standalone success text and icons. AA-compliant per theme.
@@ -106,6 +107,7 @@ second palette. The mapping is:
 - `--color-accent-foreground` ← `--accent-foreground`
 - `--color-destructive` ← `--destructive`
 - `--color-destructive-foreground` ← `--destructive-foreground`
+- `--color-destructive-subtle` ← `--destructive-subtle`
 - `--color-destructive-text` ← `--text-destructive`
 - `--color-success` ← `--success`
 - `--color-success-text` ← `--text-success`

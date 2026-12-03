@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.1.0](https://github.com/ponti-studios/ui/compare/ui-v4.0.0...ui-v4.1.0) (2026-12-03)
+
+
+### Features
+
+* **native:** move the rnkit components into the native entry ([#60](https://github.com/ponti-studios/ui/issues/60)) ([883ad19](https://github.com/ponti-studios/ui/commit/883ad195a2720fc77f8958fca9b039765bbacb58))
+
+
+### Bug Fixes
+
+* **tokens:** alias text-destructive to the identity's danger ink ([#62](https://github.com/ponti-studios/ui/issues/62)) ([b9bb397](https://github.com/ponti-studios/ui/commit/b9bb397cd2e9ba3994f5ec042b11578b478280f8))
+
 ## [4.0.0](https://github.com/ponti-studios/ui/compare/ui-v3.2.0...ui-v4.0.0) (2026-12-03)
 
 

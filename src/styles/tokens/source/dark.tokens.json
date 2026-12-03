@@ -89,7 +89,7 @@
   },
   "text-destructive": {
     "$type": "color",
-    "$value": "rgb(252, 165, 165)"
+    "$value": "{destructive}"
   },
   "text-accent": {
     "$type": "color",

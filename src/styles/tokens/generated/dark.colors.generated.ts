@@ -24,7 +24,7 @@ export default {
   "primary-foreground": "#0f1a16",
   "accent-foreground": "#8fc1ae",
   "destructive-foreground": "#2e1b18",
-  "text-destructive": "#fca5a5",
+  "text-destructive": "#ffb3aa",
   "text-accent": "#8fc1ae",
   "border-default": "#332f28",
   "control-border": "#4a453b",

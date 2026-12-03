@@ -1,35 +1,35 @@
 {
   "$extensions": {
     "org.ponti.license": "MIT",
-    "org.ponti.identity": "mono"
+    "org.ponti.identity": "sand"
   },
   "background": {
     "$type": "color",
-    "$value": "rgb(10, 10, 10)"
+    "$value": "rgb(20, 19, 16)"
   },
   "card": {
     "$type": "color",
-    "$value": "rgb(17, 17, 17)"
+    "$value": "rgb(28, 26, 22)"
   },
   "secondary": {
     "$type": "color",
-    "$value": "rgb(26, 26, 26)"
+    "$value": "rgb(42, 38, 32)"
   },
   "popover": {
     "$type": "color",
-    "$value": "rgb(17, 17, 17)"
+    "$value": "rgb(28, 26, 22)"
   },
   "muted": {
     "$type": "color",
-    "$value": "rgb(20, 20, 20)"
+    "$value": "rgb(24, 23, 19)"
   },
   "text-primary": {
     "$type": "color",
-    "$value": "rgb(250, 250, 250)"
+    "$value": "rgb(237, 234, 226)"
   },
   "text-secondary": {
     "$type": "color",
-    "$value": "rgb(163, 163, 163)"
+    "$value": "rgb(169, 163, 150)"
   },
   "tertiary": {
     "$type": "color",
@@ -37,15 +37,19 @@
   },
   "primary": {
     "$type": "color",
-    "$value": "rgb(237, 237, 237)"
+    "$value": "rgb(143, 193, 174)"
   },
   "accent": {
     "$type": "color",
-    "$value": "rgb(30, 41, 59)"
+    "$value": "rgb(30, 42, 36)"
   },
   "destructive": {
     "$type": "color",
-    "$value": "rgb(220, 38, 38)"
+    "$value": "rgb(255, 179, 170)"
+  },
+  "destructive-subtle": {
+    "$type": "color",
+    "$value": "rgb(46, 27, 24)"
   },
   "success": {
     "$type": "color",
@@ -73,15 +77,15 @@
   },
   "primary-foreground": {
     "$type": "color",
-    "$value": "rgb(10, 10, 10)"
+    "$value": "rgb(15, 26, 22)"
   },
   "accent-foreground": {
     "$type": "color",
-    "$value": "rgb(147, 197, 253)"
+    "$value": "rgb(143, 193, 174)"
   },
   "destructive-foreground": {
     "$type": "color",
-    "$value": "rgb(255, 255, 255)"
+    "$value": "rgb(46, 27, 24)"
   },
   "text-destructive": {
     "$type": "color",
@@ -89,39 +93,39 @@
   },
   "text-accent": {
     "$type": "color",
-    "$value": "rgb(96, 165, 250)"
+    "$value": "rgb(143, 193, 174)"
   },
   "border-default": {
     "$type": "color",
-    "$value": "rgb(38, 38, 38)"
+    "$value": "rgb(51, 47, 40)"
   },
   "control-border": {
     "$type": "color",
-    "$value": "rgb(112, 112, 112)"
+    "$value": "rgb(74, 69, 59)"
   },
   "focus-ring": {
     "$type": "color",
-    "$value": "rgb(59, 130, 246)"
+    "$value": "rgb(143, 193, 174)"
   },
   "chart-1": {
     "$type": "color",
-    "$value": "rgb(59, 130, 246)"
+    "$value": "rgb(143, 193, 174)"
   },
   "chart-2": {
     "$type": "color",
-    "$value": "rgb(237, 237, 237)"
+    "$value": "rgb(237, 234, 226)"
   },
   "chart-3": {
     "$type": "color",
-    "$value": "rgb(115, 115, 115)"
+    "$value": "rgb(169, 163, 150)"
   },
   "chart-4": {
     "$type": "color",
-    "$value": "rgb(147, 197, 253)"
+    "$value": "rgb(74, 69, 59)"
   },
   "chart-5": {
     "$type": "color",
-    "$value": "rgb(63, 63, 70)"
+    "$value": "rgb(51, 47, 40)"
   },
   "chart-positive": {
     "$type": "color",

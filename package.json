@@ -85,6 +85,11 @@
       "react-native": "./dist/native/index.js",
       "import": "./dist/native/index.js"
     },
+    "./native/motion": {
+      "types": "./dist/native/motion.d.ts",
+      "react-native": "./dist/native/motion.js",
+      "import": "./dist/native/motion.js"
+    },
     "./hooks": {
       "types": "./dist/hooks/index.d.ts",
       "import": "./dist/hooks/index.js"
@@ -129,6 +134,7 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.0",
+    "@shopify/react-native-skia": "^2.14.0",
     "@storybook/addon-a11y": "11.0.0-rc.0",
     "@storybook/addon-docs": "11.0.0-rc.0",
     "@storybook/addon-links": "11.0.0-rc.0",
@@ -140,27 +146,30 @@
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
+    "@typescript/native": "npm:typescript@^7.0.2",
     "@vitest/browser": "5.1.0",
     "@vitest/browser-playwright": "5.1.0",
     "oxfmt": "0.64.0",
     "oxlint": "^1.74.0",
     "playwright": "^1.61.1",
     "react": "^19.2.7",
+    "react-docgen": "^8.0.2",
     "react-dom": "^19.2.7",
     "react-native": "0.87.1",
+    "react-native-reanimated": "^4.8.0",
     "storybook": "11.0.0-rc.0",
     "style-dictionary": "5.5.0",
     "tailwindcss": "^4.3.3",
-    "@typescript/native": "npm:typescript@^7.0.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.1.5",
-    "vitest": "5.1.0",
-    "react-docgen": "^8.0.2"
+    "vitest": "5.1.0"
   },
   "peerDependencies": {
+    "@shopify/react-native-skia": ">=2",
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0",
     "react-native": ">=0.80",
+    "react-native-reanimated": ">=4",
     "tailwindcss": ">=4"
   },
   "peerDependenciesMeta": {
@@ -168,6 +177,12 @@
       "optional": true
     },
     "react-native": {
+      "optional": true
+    },
+    "react-native-reanimated": {
+      "optional": true
+    },
+    "@shopify/react-native-skia": {
       "optional": true
     },
     "tailwindcss": {

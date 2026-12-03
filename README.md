@@ -22,6 +22,20 @@ The base package remains usable by web consumers that do not install React Nativ
 import { NativeButton, NativeThemeProvider } from "@ponti-studios/ui/native";
 ```
 
+The composed React Native kit lives here too: `Drawer`, `ChoiceList`,
+`ChoicePicker`, `FormGroup`, `SignInScreen`, and `useReducedMotion`. It was
+published as `@ponti-studios/rnkit` until 0.1.x; that package now re-exports this
+entry point and will be removed.
+
+The motion pieces (`ShimmerText`, `ShimmerProgressBar`, `StreamingText`) need
+`react-native-reanimated` and `@shopify/react-native-skia`, both optional peers.
+They are split into their own entry so apps without those libraries never load
+them:
+
+```tsx
+import { ShimmerText } from "@ponti-studios/ui/native/motion";
+```
+
 ## Localization
 
 Built-in accessibility labels can be localized once with `UiTextProvider`.

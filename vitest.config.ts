@@ -15,12 +15,22 @@ export default defineConfig({
         plugins: [storybookTest({ configDir: path.join(dirname, ".storybook") })],
         test: {
           name: "storybook",
+          // Plain unit tests under src/native run in the node project below.
+          exclude: ["src/native/**/*.test.ts"],
           browser: {
             enabled: true,
             headless: true,
             provider: playwright({}),
             instances: [{ browser: "chromium" }],
           },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "native",
+          include: ["src/native/**/*.test.ts"],
+          environment: "node",
         },
       },
     ],

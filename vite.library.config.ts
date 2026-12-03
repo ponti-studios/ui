@@ -10,6 +10,8 @@ const externalPackages = [
   "react",
   "react-dom",
   "react-native",
+  "react-native-reanimated",
+  "@shopify/react-native-skia",
   "tailwind-merge",
 ];
 
@@ -31,6 +33,7 @@ export default defineConfig({
         "styles/tokens/index": "src/styles/tokens/index.ts",
         "styles/tokens/css-vars": "src/styles/tokens/css-vars.ts",
         "native/index": "src/native/index.ts",
+        "native/motion": "src/native/motion.ts",
         "hooks/index": "src/hooks/index.ts",
         "auth/index": "src/auth/index.ts",
         "integrations/service-worker": "src/integrations/service-worker.ts",

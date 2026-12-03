@@ -39,3 +39,5 @@ export {
 export { FormFooter, FormGroup, type FormColors } from "./form";
 export { useReducedMotion } from "./use-reduced-motion";
 export { SignInScreen, type SignInScreenProps } from "./sign-in";
+export { OtpTiles, OTP_LENGTH, type OtpStatus, type OtpTilesProps } from "./otp-tiles";
+export { AUTH_COPY, emailHint, type AuthCopy } from "./auth-copy";

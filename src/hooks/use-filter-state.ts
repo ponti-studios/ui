@@ -17,12 +17,9 @@ export function useFilterState<T extends Record<string, unknown>>(
   const previousFiltersRef = useRef(filters);
   onFiltersChangeRef.current = onFiltersChange;
 
-  const setFilters = useCallback(
-    (newFilters: T | ((prev: T) => T)) => {
-      setFiltersState(newFilters);
-    },
-    [],
-  );
+  const setFilters = useCallback((newFilters: T | ((prev: T) => T)) => {
+    setFiltersState(newFilters);
+  }, []);
 
   const updateFilter = useCallback(
     <K extends keyof T>(key: K, value: T[K]) => {

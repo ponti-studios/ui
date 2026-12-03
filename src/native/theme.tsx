@@ -1,6 +1,15 @@
 import React, { createContext, useContext, useMemo } from "react";
 import { useColorScheme, type TextStyle } from "react-native";
-import { colorThemes, fontWeights, radii, spacing, textLineHeights, textSizes, type ColorMode, type ColorTheme } from "../styles/tokens";
+import {
+  colorThemes,
+  fontWeights,
+  radii,
+  spacing,
+  textLineHeights,
+  textSizes,
+  type ColorMode,
+  type ColorTheme,
+} from "../styles/tokens";
 
 export type NativeColorPreference = ColorMode | "system";
 
@@ -16,16 +25,26 @@ export interface NativeTheme {
 
 function nativeFontWeight(token: keyof typeof fontWeights): NonNullable<TextStyle["fontWeight"]> {
   switch (fontWeights[token]) {
-    case "100": return "100";
-    case "200": return "200";
-    case "300": return "300";
-    case "400": return "400";
-    case "500": return "500";
-    case "600": return "600";
-    case "700": return "700";
-    case "800": return "800";
-    case "900": return "900";
-    default: throw new Error(`Unsupported native font-weight token: ${fontWeights[token]}`);
+    case "100":
+      return "100";
+    case "200":
+      return "200";
+    case "300":
+      return "300";
+    case "400":
+      return "400";
+    case "500":
+      return "500";
+    case "600":
+      return "600";
+    case "700":
+      return "700";
+    case "800":
+      return "800";
+    case "900":
+      return "900";
+    default:
+      throw new Error(`Unsupported native font-weight token: ${fontWeights[token]}`);
   }
 }
 
@@ -56,10 +75,25 @@ export interface NativeThemeProviderProps {
   colorPreference?: NativeColorPreference;
 }
 
-export function NativeThemeProvider({ children, colorPreference = "system" }: NativeThemeProviderProps) {
+export function NativeThemeProvider({
+  children,
+  colorPreference = "system",
+}: NativeThemeProviderProps) {
   const systemMode = useColorScheme();
-  const mode: ColorMode = colorPreference === "system" ? (systemMode === "dark" ? "dark" : "light") : colorPreference;
-  const value = useMemo<NativeTheme>(() => ({ mode, colors: colorThemes[mode], spacing, textSizes, textLineHeights, fontWeights: nativeFontWeights, radii }), [mode]);
+  const mode: ColorMode =
+    colorPreference === "system" ? (systemMode === "dark" ? "dark" : "light") : colorPreference;
+  const value = useMemo<NativeTheme>(
+    () => ({
+      mode,
+      colors: colorThemes[mode],
+      spacing,
+      textSizes,
+      textLineHeights,
+      fontWeights: nativeFontWeights,
+      radii,
+    }),
+    [mode],
+  );
 
   return <NativeThemeContext.Provider value={value}>{children}</NativeThemeContext.Provider>;
 }

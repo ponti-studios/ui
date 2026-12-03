@@ -81,28 +81,30 @@ interface SheetContentProps extends React.ComponentPropsWithoutRef<typeof SheetP
 const SheetContent = React.forwardRef<
   React.ComponentRef<typeof SheetPrimitive.Popup>,
   SheetContentProps
->(( { className, closeClassName, children, ...props }, ref) => {
+>(({ className, closeClassName, children, ...props }, ref) => {
   const closeLabel = useUiText("sheet.close", "Close");
-  return <SheetPortal>
-    <SheetOverlay />
-    <SheetPrimitive.Popup
-      ref={ref}
-      data-slot="sheet-content"
-      className={cn(sheetClassName, className)}
-      {...props}
-    >
-      <SheetPrimitive.Close
-        className={cn(
-          "text-muted-foreground hover:bg-muted hover:text-muted-foreground focus-visible:outline-ring absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-md border border-transparent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none md:top-4 md:right-4",
-          closeClassName,
-        )}
+  return (
+    <SheetPortal>
+      <SheetOverlay />
+      <SheetPrimitive.Popup
+        ref={ref}
+        data-slot="sheet-content"
+        className={cn(sheetClassName, className)}
+        {...props}
       >
-        <X className="size-4.5" />
-        <span className="sr-only">{closeLabel}</span>
-      </SheetPrimitive.Close>
-      {children}
-    </SheetPrimitive.Popup>
-  </SheetPortal>;
+        <SheetPrimitive.Close
+          className={cn(
+            "text-muted-foreground hover:bg-muted hover:text-muted-foreground focus-visible:outline-ring absolute top-3 right-3 inline-flex size-9 items-center justify-center rounded-md border border-transparent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:pointer-events-none md:top-4 md:right-4",
+            closeClassName,
+          )}
+        >
+          <X className="size-4.5" />
+          <span className="sr-only">{closeLabel}</span>
+        </SheetPrimitive.Close>
+        {children}
+      </SheetPrimitive.Popup>
+    </SheetPortal>
+  );
 });
 SheetContent.displayName = "SheetContent";
 

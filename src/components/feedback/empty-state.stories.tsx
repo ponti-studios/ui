@@ -3,7 +3,11 @@ import { expect, within } from "storybook/test";
 
 import { EmptyState } from "./empty-state";
 
-const meta = { title: "Feedback/EmptyState", component: EmptyState, tags: ["autodocs"] } satisfies Meta<typeof EmptyState>;
+const meta = {
+  title: "Feedback/EmptyState",
+  component: EmptyState,
+  tags: ["autodocs"],
+} satisfies Meta<typeof EmptyState>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 
@@ -21,5 +25,10 @@ export const Default: Story = {
 };
 
 export const InlineSearch: Story = {
-  args: { title: "No results", description: "Try another search.", layout: "inline", variant: "search" },
+  args: {
+    title: "No results",
+    description: "Try another search.",
+    layout: "inline",
+    variant: "search",
+  },
 };

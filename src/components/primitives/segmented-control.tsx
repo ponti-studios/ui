@@ -56,7 +56,9 @@ export function SegmentedControl({
           key={option.value}
           data-slot="segmented-control-item"
           value={option.value}
-          aria-label={option.ariaLabel ?? (typeof option.label === "string" ? option.label : option.value)}
+          aria-label={
+            option.ariaLabel ?? (typeof option.label === "string" ? option.label : option.value)
+          }
           className={cn(
             "text-muted-foreground hover:text-foreground rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wider whitespace-nowrap uppercase transition-colors",
             "data-pressed:bg-foreground data-pressed:text-background",

@@ -2,7 +2,11 @@ import { useFilterState } from "./use-filter-state";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
-function FilterStateExample({ onFiltersChange }: { onFiltersChange: (filters: { query: string }) => void }) {
+function FilterStateExample({
+  onFiltersChange,
+}: {
+  onFiltersChange: (filters: { query: string }) => void;
+}) {
   const { filters, updateFilter, clearFilters } = useFilterState({
     initialFilters: { query: "" },
     onFiltersChange,
@@ -11,13 +15,19 @@ function FilterStateExample({ onFiltersChange }: { onFiltersChange: (filters: { 
   return (
     <div>
       <output aria-label="Current query">{filters.query || "empty"}</output>
-      <button type="button" onClick={() => updateFilter("query", "updated")}>Update</button>
-      <button type="button" onClick={clearFilters}>Clear</button>
+      <button type="button" onClick={() => updateFilter("query", "updated")}>
+        Update
+      </button>
+      <button type="button" onClick={clearFilters}>
+        Clear
+      </button>
     </div>
   );
 }
 
-const meta = { title: "Hooks/useFilterState", component: FilterStateExample } satisfies Meta<typeof FilterStateExample>;
+const meta = { title: "Hooks/useFilterState", component: FilterStateExample } satisfies Meta<
+  typeof FilterStateExample
+>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

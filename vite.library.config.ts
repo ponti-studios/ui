@@ -44,6 +44,7 @@ export default defineConfig({
     rollupOptions: {
       external: (id) =>
         id === "../dist/styles.css" ||
+        id.endsWith(".png") ||
         externalPackages.some((name) => id === name || id.startsWith(`${name}/`)),
       output: {
         preserveModules: true,

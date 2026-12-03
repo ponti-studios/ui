@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/ponti-studios/ui/compare/ui-v3.2.0...ui-v4.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **tokens:** every consumer's colours change on upgrade. apps/web is the only in-repo consumer of this package; the auth surfaces in Omiro, the hosted login and the native clients move onto the same values next.
+
+### Features
+
+* **tokens:** adopt the sand identity as the studio palette ([#58](https://github.com/ponti-studios/ui/issues/58)) ([069a62a](https://github.com/ponti-studios/ui/commit/069a62ac57cfb2d951143027d326ba5f961c4432))
+
 ## [3.2.0](https://github.com/ponti-studios/ui/compare/ui-v3.1.0...ui-v3.2.0) (2026-11-28)
 
 

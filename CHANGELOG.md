@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.0.0](https://github.com/ponti-studios/ui/compare/ui-v4.1.0...ui-v5.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **native:** `SignInScreen`'s `resendLabel` and `resendDisabled` props are replaced by `resendSeconds`; the screen renders the contract's layout and copy rather than whatever the product passed.
+
+### Features
+
+* **native:** rebuild SignInScreen on the theme and the auth contract ([#63](https://github.com/ponti-studios/ui/issues/63)) ([1efad46](https://github.com/ponti-studios/ui/commit/1efad46b0ccaf6a47999d5cfb4e1ba2c0eaad1fb))
+
 ## [4.1.0](https://github.com/ponti-studios/ui/compare/ui-v4.0.0...ui-v4.1.0) (2026-12-03)
 
 

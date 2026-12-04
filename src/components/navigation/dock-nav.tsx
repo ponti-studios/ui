@@ -39,6 +39,11 @@ export interface DockNavSearch {
   results?: ReactNode;
   /** Receives every keystroke so the app can filter its own results. */
   onQueryChange?: (query: string) => void;
+  /**
+   * Take over the search affordance: the magnifier (and ⌘K) call this instead
+   * of expanding the dock. For an app that already owns a search dialog.
+   */
+  onActivate?: () => void;
 }
 
 export interface DockNavProps {
@@ -87,7 +92,8 @@ export function DockNav({
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setSearching(true);
+        if (search.onActivate) search.onActivate();
+        else setSearching(true);
       }
       if (event.key === "Escape") {
         setSearching(false);
@@ -199,7 +205,7 @@ export function DockNav({
               <button
                 type="button"
                 aria-label={search.label ?? "Search"}
-                onClick={() => setSearching(true)}
+                onClick={() => (search.onActivate ? search.onActivate() : setSearching(true))}
                 className="text-muted-foreground hover:bg-secondary/60 hover:text-foreground group relative flex size-11 items-center justify-center rounded-xl transition-colors"
               >
                 <Search aria-hidden="true" className="size-5" />

@@ -4,6 +4,8 @@ export type { ActiveFilter, ActiveFiltersBarProps } from "../filters/active-filt
 export { FilterChip } from "../filters/filter-chip";
 export type { FilterChipProps } from "../filters/filter-chip";
 export { MetricCard } from "./metric-card";
+export { ListHeader } from "./list-header";
+export type { ListHeaderProps } from "./list-header";
 export { SortControls } from "./sort-controls";
 export type { SortControlsProps } from "./sort-controls";
 export { SortRow } from "./sort-row";

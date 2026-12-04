@@ -40,6 +40,8 @@ export interface SignInScreenProps {
   fonts?: { display?: string; sans?: string };
   /** A product mark; the studio's die-cut head by default. */
   mark?: ReactNode;
+  /** The wordmark beside the mark. */
+  wordmark?: string;
 }
 
 export function SignInScreen({
@@ -60,6 +62,7 @@ export function SignInScreen({
   copy,
   fonts,
   mark,
+  wordmark = "Hominem",
 }: SignInScreenProps) {
   const theme = useNativeTheme();
   const text = { ...AUTH_COPY, ...copy } as AuthCopy;
@@ -89,7 +92,7 @@ export function SignInScreen({
                 accessibilityElementsHidden
               />
             )}
-            <Text style={styles.wordmark}>Hominem</Text>
+            <Text style={styles.wordmark}>{wordmark}</Text>
           </View>
 
           {step === "email" ? (
@@ -140,7 +143,7 @@ export function SignInScreen({
                     </Text>
                   </Pressable>
                 </View>
-                <Text style={styles.hint}>{emailHint(email, emailValid)}</Text>
+                <Text style={styles.hint}>{emailHint(email, emailValid, text.hints)}</Text>
               </View>
             </View>
           ) : (

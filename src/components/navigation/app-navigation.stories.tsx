@@ -215,3 +215,50 @@ export const Nokia: Story = {
     await userEvent.click(trigger);
   },
 };
+
+const searchResults = (
+  <div className="p-2">
+    {[
+      { label: "Go to", items: ["Chats", "Notes", "Tasks", "Finance"] },
+      { label: "Recent", items: ["Q4 budget", "Trip planning"] },
+    ].map((group) => (
+      <div key={group.label} className="mb-1">
+        <p className="text-muted-foreground px-2 py-1 text-[11px] font-medium tracking-wide uppercase">
+          {group.label}
+        </p>
+        {group.items.map((item) => (
+          <button
+            key={item}
+            type="button"
+            className="hover:bg-secondary text-foreground flex w-full items-center rounded-xl px-2 py-2 text-left text-sm"
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+/** The island with its search: ⌘K or the trigger takes over the whole banner. */
+export const WithSearch: Story = {
+  render: () => (
+    <Navigation search={{ placeholder: "Search, jump to, or ask…", results: searchResults }}>
+      <Navigation.Brand>
+        <a href="/">Acme</a>
+      </Navigation.Brand>
+
+      <Navigation.List>
+        {defaultLinks.map((link) => (
+          <Navigation.Item key={link.href} href={link.href}>
+            {link.label}
+          </Navigation.Item>
+        ))}
+      </Navigation.List>
+
+      <Navigation.Action>
+        <Button>Get started</Button>
+      </Navigation.Action>
+    </Navigation>
+  ),
+};

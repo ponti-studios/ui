@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.1](https://github.com/ponti-studios/ui/compare/ui-v5.0.0...ui-v5.0.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **native:** let products override copy and the wordmark ([#65](https://github.com/ponti-studios/ui/issues/65)) ([43bb936](https://github.com/ponti-studios/ui/commit/43bb9366dba768683172e75a138d3047065cd4fe))
+
 ## [5.0.0](https://github.com/ponti-studios/ui/compare/ui-v4.1.0...ui-v5.0.0) (2026-12-03)
 
 

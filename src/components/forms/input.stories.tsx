@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { ReactNode } from "react";
 
 import { inputTypeOptions } from "../../storybook/options";
 import { Input } from "./input";
@@ -46,12 +47,63 @@ export const WithLabel: Story = {
   ),
 };
 
-export const States: Story = {
+const Field = ({ children }: { children: ReactNode }) => <div className="w-72">{children}</div>;
+
+export const Filled: Story = {
   render: () => (
-    <div className="flex w-72 flex-col gap-4">
-      <Input aria-label="Default input" placeholder="Default" />
+    <Field>
+      <Input aria-label="Filled input" defaultValue="With value" />
+    </Field>
+  ),
+};
+
+export const ReadOnly: Story = {
+  render: () => (
+    <Field>
+      <Input aria-label="Read-only input" defaultValue="Read-only" readOnly />
+    </Field>
+  ),
+};
+
+export const Disabled: Story = {
+  render: () => (
+    <Field>
       <Input aria-label="Disabled input" placeholder="Disabled" disabled />
-      <Input aria-label="Input with value" defaultValue="With value" />
-    </div>
+    </Field>
+  ),
+};
+
+export const Error: Story = {
+  render: () => (
+    <Field>
+      <Input aria-label="Invalid input" aria-invalid defaultValue="not-an-email" />
+    </Field>
+  ),
+};
+
+export const Warning: Story = {
+  render: () => (
+    <Field>
+      <Input aria-label="Warning input" warning defaultValue="example@gmail" />
+    </Field>
+  ),
+};
+
+export const LongValue: Story = {
+  render: () => (
+    <Field>
+      <Input
+        aria-label="Long value"
+        defaultValue="A value that runs well past the edge of the field and gets clipped"
+      />
+    </Field>
+  ),
+};
+
+export const Focused: Story = {
+  render: () => (
+    <Field>
+      <Input aria-label="Focused input" autoFocus defaultValue="Focused" />
+    </Field>
   ),
 };

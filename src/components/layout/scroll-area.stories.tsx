@@ -22,7 +22,7 @@ export const Default: Story = {
     children: placeholderItems.map((item) => (
       <div
         key={item.id}
-        className="flex size-40 shrink-0 items-center justify-center rounded-lg"
+        className="flex size-40 shrink-0 items-center justify-center rounded-xl"
         style={{ backgroundColor: item.bg }}
       >
         <span className="font-medium" style={{ color: "#171714" }}>
@@ -40,7 +40,7 @@ export const WithSnap: Story = {
     children: placeholderItems.map((item) => (
       <div
         key={item.id}
-        className="flex size-48 shrink-0 items-center justify-center rounded-lg"
+        className="flex size-48 shrink-0 items-center justify-center rounded-xl"
         style={{ backgroundColor: item.bg }}
       >
         <span className="font-medium" style={{ color: "#171714" }}>
@@ -58,7 +58,7 @@ export const Vertical: Story = {
     children: placeholderItems.map((item) => (
       <div
         key={item.id}
-        className="flex h-24 shrink-0 items-center justify-center rounded-lg"
+        className="flex h-24 shrink-0 items-center justify-center rounded-xl"
         style={{ backgroundColor: item.bg }}
       >
         <span className="font-medium" style={{ color: "#171714" }}>

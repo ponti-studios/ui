@@ -10,7 +10,7 @@ import { Spinner } from "../feedback/spinner";
 
 const buttonVariants = cva(
   [
-    "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-medium transition-[color,background-color,border-color,transform] duration-150 outline-none",
+    "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent font-medium transition-[color,background-color,border-color,transform] duration-150 outline-none",
     "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
@@ -33,7 +33,7 @@ const buttonVariants = cva(
         sm: "min-h-8 px-2.5 text-xs",
         md: "min-h-9 px-3 text-sm",
         lg: "min-h-10 px-4 text-base",
-        icon: "size-9 rounded-md p-0",
+        icon: "size-9 rounded-xl p-0",
       },
     },
     defaultVariants: {

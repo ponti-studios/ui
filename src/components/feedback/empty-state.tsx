@@ -36,7 +36,7 @@ export function EmptyState({
   return (
     <section
       className={cn(
-        "rounded-lg px-5 py-8",
+        "rounded-xl px-5 py-8",
         variant === "default" && "bg-card border",
         variant === "dashed" && "bg-card border border-dashed",
         variant === "search" && "bg-muted border border-dashed",

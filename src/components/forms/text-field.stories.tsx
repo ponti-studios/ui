@@ -19,6 +19,10 @@ const meta = {
     placeholder: { control: "text", description: "Placeholder text shown when the field is empty" },
     helpText: { control: "text", description: "Supporting text shown below the field" },
     error: { control: "text", description: "Validation error text shown below the field" },
+    warning: {
+      control: "text",
+      description: "A caution shown below the field; an error outranks it",
+    },
     disabled: {
       control: "boolean",
       description: "Prevents user interaction and applies disabled styling",
@@ -93,5 +97,56 @@ export const Disabled: Story = {
     const canvas = within(canvasElement);
 
     await expect(canvas.getByLabelText("Handle")).toBeDisabled();
+  },
+};
+
+export const Required: Story = {
+  args: {
+    label: "Email",
+    placeholder: "you@example.com",
+    type: "email",
+    required: true,
+    helpText: "We send your sign-in code here",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox", { name: /Email/ });
+
+    await expect(input).toBeRequired();
+    await expect(canvas.getByText("(required)")).toBeInTheDocument();
+  },
+};
+
+export const RequiredWithError: Story = {
+  args: {
+    label: "Email",
+    type: "email",
+    required: true,
+    error: "Enter a valid email address",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox", { name: /Email/ });
+
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    await expect(canvas.getByText("Enter a valid email address")).toBeInTheDocument();
+  },
+};
+
+export const Warning: Story = {
+  args: {
+    label: "Email",
+    type: "email",
+    defaultValue: "someone@gmail",
+    warning: "This address looks incomplete. Check the domain.",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox", { name: "Email" });
+
+    await expect(
+      canvas.getByText("This address looks incomplete. Check the domain."),
+    ).toBeInTheDocument();
+    await expect(input).not.toHaveAttribute("aria-invalid");
   },
 };

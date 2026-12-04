@@ -23,6 +23,7 @@ function TextField({
   label,
   helpText,
   error,
+  warning,
   className,
   disabled,
   type = "text",
@@ -32,8 +33,9 @@ function TextField({
   const inputId = id ?? generatedId;
   const descriptionId = `${inputId}-description`;
   const errorId = `${inputId}-error`;
+  const warningId = `${inputId}-warning`;
 
-  if (!label && !helpText && !error) {
+  if (!label && !helpText && !error && !warning) {
     return (
       <Input id={inputId} className={className} disabled={disabled} type={type} {...inputProps} />
     );
@@ -42,14 +44,16 @@ function TextField({
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label
-          htmlFor={inputId}
-          className={cn(
-            "text-foreground text-sm font-medium",
-            inputProps.required && "after:text-destructive-text after:ml-0.5 after:content-['*']",
-          )}
-        >
+        <label htmlFor={inputId} className="text-foreground text-sm font-medium">
           {label}
+          {inputProps.required ? (
+            <>
+              <span aria-hidden="true" className="text-destructive-text ml-1 font-semibold">
+                *
+              </span>
+              <span className="sr-only"> (required)</span>
+            </>
+          ) : null}
         </label>
       )}
       <Input
@@ -57,13 +61,20 @@ function TextField({
         className={className}
         disabled={disabled}
         type={type}
-        aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
+        aria-describedby={
+          error ? errorId : warning ? warningId : helpText ? descriptionId : undefined
+        }
         aria-invalid={error ? true : undefined}
+        warning={!error && Boolean(warning)}
         {...inputProps}
       />
       {error ? (
         <p id={errorId} role="alert" className="text-destructive-text text-sm">
           {error}
+        </p>
+      ) : warning ? (
+        <p id={warningId} className="text-warning-text text-sm">
+          {warning}
         </p>
       ) : helpText ? (
         <p id={descriptionId} className="text-muted-foreground text-sm">

@@ -19,6 +19,10 @@
 ::before,
 ::after {
   --tw-ring-offset-color: var(--background);
+  /* Tailwind v4 resolves a colourless `border` to currentColor. The system's
+     default boundary is the decorative border role; controls opt into
+     `border-input` explicitly. */
+  border-color: var(--border-default);
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {

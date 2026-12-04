@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.1](https://github.com/ponti-studios/ui/compare/ui-v6.1.0...ui-v6.1.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **styles:** keep the default border colour in the base layer ([#81](https://github.com/ponti-studios/ui/issues/81)) ([02d3f8e](https://github.com/ponti-studios/ui/commit/02d3f8e251f9d587ade99525f0b19a3e1db54ff6))
+
 ## [6.1.0](https://github.com/ponti-studios/ui/compare/ui-v6.0.0...ui-v6.1.0) (2026-12-04)
 
 

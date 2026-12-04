@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.1](https://github.com/ponti-studios/ui/compare/ui-v6.3.0...ui-v6.3.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **navigation:** the dock is a floating pill ([#90](https://github.com/ponti-studios/ui/issues/90)) ([6dc3681](https://github.com/ponti-studios/ui/commit/6dc36812640b983b8d0686511a3f84c3069b1cc6))
+
 ## [6.3.0](https://github.com/ponti-studios/ui/compare/ui-v6.2.1...ui-v6.3.0) (2026-12-04)
 
 

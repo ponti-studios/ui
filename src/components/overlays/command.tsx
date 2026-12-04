@@ -19,7 +19,7 @@ function Command({
     <div
       data-slot="command"
       className={cn(
-        "bg-popover text-popover-foreground flex h-full w-full flex-col overflow-hidden rounded-md",
+        "bg-popover text-popover-foreground flex h-full w-full flex-col overflow-hidden rounded-xl",
         className,
       )}
     >
@@ -73,7 +73,7 @@ function CommandInput({
         data-slot="command-input"
         aria-label={ariaLabel}
         className={cn(
-          "placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden",
+          "placeholder:text-muted-foreground flex h-10 w-full rounded-xl bg-transparent py-3 text-sm outline-hidden",
           "disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}
@@ -175,7 +175,7 @@ function CommandItem({ className, onSelect, onClick, ...props }: CommandItemProp
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "data-highlighted:bg-muted data-highlighted:text-muted-foreground relative flex cursor-pointer items-center gap-3 rounded-md px-3 py-2.5 text-sm outline-hidden select-none",
+        "data-highlighted:bg-muted data-highlighted:text-muted-foreground relative flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-sm outline-hidden select-none",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}

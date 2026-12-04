@@ -150,7 +150,7 @@ export function PasskeyManagement({
                 {rowError ? (
                   <div
                     role="alert"
-                    className="bg-destructive/5 text-destructive-text flex items-start justify-between gap-3 rounded-md px-3 py-2 text-sm"
+                    className="bg-destructive/5 text-destructive-text flex items-start justify-between gap-3 rounded-xl px-3 py-2 text-sm"
                   >
                     <span>{rowError}</span>
                     <button

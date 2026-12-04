@@ -83,7 +83,7 @@ export const Default: Story = {
             <input
               id="name"
               defaultValue="Pedro Duarte"
-              className="col-span-3 h-9 rounded-md border px-3 text-sm"
+              className="col-span-3 h-9 rounded-xl border px-3 text-sm"
             />
           </div>
         </div>

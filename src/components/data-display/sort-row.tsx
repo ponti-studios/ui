@@ -44,7 +44,7 @@ export function SortRow({
         <DropdownMenuTrigger asChild>
           <button
             type="button"
-            className="hover:bg-muted focus-visible:ring-ring flex-1 rounded-md px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+            className="hover:bg-muted focus-visible:ring-ring flex-1 rounded-xl px-2 py-1.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
             {fieldLabel(sortOption.field)}
           </button>

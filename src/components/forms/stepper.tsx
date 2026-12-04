@@ -34,7 +34,7 @@ function Stepper({
   const atMax = value >= max;
 
   return (
-    <div className={cn("border-input bg-muted flex items-center rounded-lg border", className)}>
+    <div className={cn("border-input bg-muted flex items-center rounded-xl border", className)}>
       <Button
         type="button"
         variant="ghost"

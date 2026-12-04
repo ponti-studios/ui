@@ -65,6 +65,15 @@ const pairs = [
   ["control-border", "background", 3],
   ["focus-ring", "background", 3],
   ["border-default", "card", 1.2],
+  ["success", "success-foreground", 4.5],
+  ["warning", "warning-foreground", 4.5],
+  ["chart-1", "card", 3],
+  ["chart-2", "card", 3],
+  ["chart-3", "card", 3],
+  ["chart-4", "card", 3],
+  ["chart-5", "card", 3],
+  ["chart-positive", "card", 3],
+  ["chart-negative", "card", 3],
 ];
 
 const failures = [];

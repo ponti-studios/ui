@@ -41,7 +41,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn("mb-2 overflow-hidden rounded-md border last:mb-0", className)}
+      className={cn("mb-2 overflow-hidden rounded-xl border last:mb-0", className)}
       {...props}
     />
   );

@@ -53,27 +53,27 @@
   },
   "success": {
     "$type": "color",
-    "$value": "rgb(34, 197, 94)"
+    "$value": "rgb(169, 207, 138)"
   },
   "warning": {
     "$type": "color",
-    "$value": "rgb(245, 158, 11)"
+    "$value": "rgb(224, 169, 79)"
   },
   "text-success": {
     "$type": "color",
-    "$value": "rgb(74, 222, 128)"
+    "$value": "rgb(179, 214, 154)"
   },
   "text-warning": {
     "$type": "color",
-    "$value": "rgb(252, 211, 77)"
+    "$value": "rgb(232, 190, 122)"
   },
   "success-foreground": {
     "$type": "color",
-    "$value": "rgb(10, 10, 10)"
+    "$value": "rgb(15, 26, 22)"
   },
   "warning-foreground": {
     "$type": "color",
-    "$value": "rgb(10, 10, 10)"
+    "$value": "rgb(36, 26, 8)"
   },
   "primary-foreground": {
     "$type": "color",
@@ -113,27 +113,27 @@
   },
   "chart-2": {
     "$type": "color",
-    "$value": "rgb(237, 234, 226)"
+    "$value": "rgb(214, 154, 106)"
   },
   "chart-3": {
     "$type": "color",
-    "$value": "rgb(169, 163, 150)"
+    "$value": "rgb(143, 176, 214)"
   },
   "chart-4": {
     "$type": "color",
-    "$value": "rgb(140, 133, 119)"
+    "$value": "rgb(185, 160, 200)"
   },
   "chart-5": {
     "$type": "color",
-    "$value": "rgb(51, 47, 40)"
+    "$value": "rgb(217, 188, 110)"
   },
   "chart-positive": {
     "$type": "color",
-    "$value": "rgb(34, 197, 94)"
+    "$value": "rgb(179, 214, 154)"
   },
   "chart-negative": {
     "$type": "color",
-    "$value": "rgb(239, 68, 68)"
+    "$value": "rgb(255, 179, 170)"
   },
   "chart-neutral": {
     "$type": "color",

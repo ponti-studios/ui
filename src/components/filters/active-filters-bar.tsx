@@ -30,7 +30,7 @@ export function ActiveFiltersBar({ filters, className, onClearAll }: ActiveFilte
   return (
     <div
       className={cn(
-        "flex w-full items-center h-10 gap-2 rounded-lg border border-border pr-0",
+        "flex w-full items-center h-10 gap-2 rounded-xl border border-border pr-0",
         className,
       )}
     >

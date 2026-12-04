@@ -161,7 +161,7 @@ export const WithExtraContent: Story = {
         <input
           type="search"
           placeholder="Search..."
-          className="h-9 w-40 rounded-md border bg-background px-3 text-sm"
+          className="h-9 w-40 rounded-xl border bg-background px-3 text-sm"
         />
 
         <Navigation.Action>

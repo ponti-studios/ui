@@ -26,7 +26,7 @@ elevation levels, or new color values inline.
   - `md` (min-h-9, `--text-sm`)
   - `lg` (min-h-10, `--text-base`)
   - `icon` (square, size-9). On coarse pointers, all Button sizes expose a minimum 44px hit area.
-- **Shape:** `--radius-md` on every variant, including `outline`. `icon` size is square.
+- **Shape:** `--radius-xl` on every variant, including `outline`. `icon` size is square.
 - **States:** default, pressed, `disabled` (reduced opacity, `cursor-not-allowed`), `aria-busy` (loading spinner overlaid, label hidden, width preserved), `focus-visible` (ring-2 with `--focus-ring`); coarse-pointer hit areas are at least 44px.
 - **Default type:** `type="button"`. Never defaults to submit.
 - Picking a variant is a hierarchy decision: `default` for the one action the screen wants done, `secondary` or `outline` for a real but lesser action, `ghost` only when the action's location is already obvious from context, `link` for navigation that must read as a link rather than a button.
@@ -42,7 +42,7 @@ elevation levels, or new color values inline.
   - `link`
   - `ref` (mono font, `--tertiary`, for reference IDs)
 - **Size:** single default size (`--text-xs`, px-1.5, py-px). No small/large variants.
-- **Shape:** `--radius-sm`.
+- **Shape:** `--radius-xl`.
 - **States:** default, `aria-invalid` (destructive border + ring).
 - **Motion:** `state-settle` transition (120ms ease-out).
 
@@ -81,13 +81,13 @@ elevation levels, or new color values inline.
 ### Input
 
 - **Sizes:** single default (h-9, `--text-base md:text-sm`).
-- **Shape:** `--radius-md`, `--control-border` border, `--background` fill. Input is always a bordered box — a bottom hairline alone does not read as a typeable field.
+- **Shape:** `--radius-xl`, `--control-border` border, `--background` fill. Input is always a bordered box — a bottom hairline alone does not read as a typeable field.
 - **States:** default, `disabled` (reduced opacity, `cursor-not-allowed`), `aria-invalid` (destructive border + ring), `focus-visible` (ring-2 `--focus-ring`).
 - **Contract:** accepts native HTML input types. Placeholder describes expected input; error/help text is composed by `TextField`; there is no exported `Field` wrapper.
 
 ### Textarea
 
-- Same states as Input. `min-h-16`, `--radius-md`, `--border-default` border, transparent background, `field-sizing-content`. Grows to fit content.
+- Same states as Input. `min-h-16`, `--radius-xl`, `--border-default` border, transparent background, `field-sizing-content`. Grows to fit content.
 
 ### Field (form field wrapper)
 
@@ -104,7 +104,7 @@ elevation levels, or new color values inline.
 
 - **Subcomponents:** `SelectTrigger` (button with `SelectValue`), `SelectContent` (popover with items), `SelectGroup`, `SelectLabel`, `SelectItem`, `SelectScrollUpButton`, `SelectScrollDownButton`.
 - **Trigger sizes:** `sm` (h-8), `default` (h-9).
-- **Shape:** trigger `--radius-md`, content `--radius-md`, `--border-default` border, `--popover` background.
+- **Shape:** trigger `--radius-xl`, content `--radius-xl`, `--border-default` border, `--popover` background.
 - **States:** default, `disabled`, `aria-invalid`, `data-placeholder` (muted text), `data-highlighted` (item hover), `data-disabled` (item).
 - Content opens with animate-in/out (fade + zoom, 150ms).
 
@@ -155,7 +155,7 @@ elevation levels, or new color values inline.
 
 - **Variants:** `default` (`--card` background), `destructive` (`--border-default` border with destructive opacity, `--text-destructive` text).
 - **Subcomponents:** `Alert` (role="alert"), `AlertTitle` (font-medium), `AlertDescription` (`--text-secondary`).
-- **Shape:** `--radius-md`, `--border-default` border, px-4 py-3.
+- **Shape:** `--radius-xl`, `--border-default` border, px-4 py-3.
 
 ### Spinner
 
@@ -165,7 +165,7 @@ elevation levels, or new color values inline.
 
 ### Skeleton
 
-- **Style:** `--muted` fill, `--animate-pulse`, `--radius-md`. Generic placeholder for loading content.
+- **Style:** `--muted` fill, `--animate-pulse`, `--radius-xl`. Generic placeholder for loading content.
 - **Contract:** mirrors the dimensions of the content it precedes. Used for content loading, never action loading.
 
 ### Progress
@@ -208,13 +208,13 @@ Use the `Dialog` root with `alert` enabled. This switches to Base UI's alert-dia
 
 ### Popover
 
-- **Subcomponents:** `PopoverTrigger`, `PopoverContent` (`w-72`, `--radius-md`, `--border-default` border, p-4, `--popover` background), `PopoverAnchor`.
+- **Subcomponents:** `PopoverTrigger`, `PopoverContent` (`w-72`, `--radius-xl`, `--border-default` border, p-4, `--popover` background), `PopoverAnchor`.
 - **Alignment:** `align` (`start` | `center` | `end`), `side` (`top` | `right` | `bottom` | `left`), `sideOffset` (default 4), `avoidCollisions`.
 - **Animation:** open/close via `data-open:animate-in` / `data-closed:animate-out`.
 
 ### DropdownMenu
 
-- **Subcomponents:** `DropdownMenuTrigger`, `DropdownMenuContent` (`min-w-[8rem]`, `--radius-md`, `--border-default` border, p-1, `--popover` background), `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator` (`h-px`, `--border-default`), `DropdownMenuShortcut`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` (`--shadow-lg`).
+- **Subcomponents:** `DropdownMenuTrigger`, `DropdownMenuContent` (`min-w-[8rem]`, `--radius-xl`, `--border-default` border, p-1, `--popover` background), `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator` (`h-px`, `--border-default`), `DropdownMenuShortcut`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` (`--shadow-lg`).
 - **Item variants:** `default`, `destructive`.
 - **States:** `data-highlighted`, `data-disabled`, `data-open` (sub-trigger).
 - **Animation:** open/close via animate-in/out.
@@ -222,7 +222,7 @@ Use the `Dialog` root with `alert` enabled. This switches to Base UI's alert-dia
 ### Command (combobox)
 
 - **Subcomponents:** `CommandInput`, `CommandList` (max-h-75, scrollable), `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandListLoading`.
-- **Shape:** `--popover` background, `--radius-md`. Items get `data-highlighted` and `data-disabled`.
+- **Shape:** `--popover` background, `--radius-xl`. Items get `data-highlighted` and `data-disabled`.
 - Used for search-and-select patterns with typed filtering.
 
 ---
@@ -231,7 +231,7 @@ Use the `Dialog` root with `alert` enabled. This switches to Base UI's alert-dia
 
 ### Tabs
 
-- **Subcomponents:** `TabsList` (`--muted` background, `--radius-full`, `--border-default` border, p-1, gap-1), `TabsTrigger` (`--radius-full`, `data-active` gets `--background` fill + `--border-default` border), `TabsContent` (mt-2, `--radius-md`).
+- **Subcomponents:** `TabsList` (`--muted` background, `--radius-full`, `--border-default` border, p-1, gap-1), `TabsTrigger` (`--radius-full`, `data-active` gets `--background` fill + `--border-default` border), `TabsContent` (mt-2, `--radius-xl`).
 - Used for a small set of mutually exclusive views of the same content — not a substitute for a screen's worth of navigation.
 
 ### PaginationControls
@@ -319,7 +319,7 @@ composed directly as children:
 
 ### Accordion
 
-- **Subcomponents:** `AccordionItem` (`mb-2`, `--radius-md`, `--border-default` border), `AccordionTrigger` (flex, `font-semibold`, chevron rotates 180deg on open), `AccordionContent` (height-expand animation).
+- **Subcomponents:** `AccordionItem` (`mb-2`, `--radius-xl`, `--border-default` border), `AccordionTrigger` (flex, `font-semibold`, chevron rotates 180deg on open), `AccordionContent` (height-expand animation).
 - **Type:** `single` or `multiple`.
 - Chevron transition: `--duration-200`.
 

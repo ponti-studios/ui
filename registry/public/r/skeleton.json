@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "components/ui/skeleton.tsx",
-      "content": "import type { ComponentProps } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function Skeleton({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cn(\"bg-muted animate-pulse rounded-md\", className)} {...props} />;\n}\n",
+      "content": "import type { ComponentProps } from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\nexport function Skeleton({ className, ...props }: ComponentProps<\"div\">) {\n  return <div className={cn(\"bg-muted animate-pulse rounded-xl\", className)} {...props} />;\n}\n",
       "type": "registry:ui"
     }
   ]

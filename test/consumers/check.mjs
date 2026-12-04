@@ -40,7 +40,7 @@ const apps = {
 };
 
 // Classes straight off the default Button, plus a theme token behind them.
-const expected = [".bg-primary", ".inline-flex", ".rounded-md", "--primary:"];
+const expected = [".bg-primary", ".inline-flex", ".rounded-xl", "--primary:"];
 
 for (const [name, app] of Object.entries(apps)) {
   const dir = join(work, name);

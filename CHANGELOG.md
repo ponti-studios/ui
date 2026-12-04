@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.1.0](https://github.com/ponti-studios/ui/compare/ui-v6.0.0...ui-v6.1.0) (2026-12-04)
+
+
+### Features
+
+* **navigation:** the dock is the navigation ([#79](https://github.com/ponti-studios/ui/issues/79)) ([0ebe896](https://github.com/ponti-studios/ui/commit/0ebe896d50767a1ec2e565f3048d87b73ec8200d))
+
 ## [6.0.0](https://github.com/ponti-studios/ui/compare/ui-v5.1.0...ui-v6.0.0) (2026-12-04)
 
 

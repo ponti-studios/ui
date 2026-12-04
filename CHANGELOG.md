@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.0](https://github.com/ponti-studios/ui/compare/ui-v6.2.1...ui-v6.3.0) (2026-12-04)
+
+
+### Features
+
+* **data-display:** add ListHeader ([#88](https://github.com/ponti-studios/ui/issues/88)) ([d4fe7f5](https://github.com/ponti-studios/ui/commit/d4fe7f5030d8ac75e8de7399a05b81bd81101de7))
+
 ## [6.2.1](https://github.com/ponti-studios/ui/compare/ui-v6.2.0...ui-v6.2.1) (2026-12-04)
 
 

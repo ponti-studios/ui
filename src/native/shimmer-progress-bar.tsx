@@ -14,6 +14,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
+import { useNativeTheme } from "./theme";
 import { useReducedMotion } from "./use-reduced-motion";
 import { useShimmerProgress } from "./use-shimmer-progress";
 
@@ -46,14 +47,18 @@ export function ShimmerProgressBar({
   height = 3,
   borderRadius = 999,
   style,
-  trackColor = "#E5E5EA",
-  fillColor = "#6C4DFF",
-  fadeColor = "#FFFFFF",
+  trackColor,
+  fillColor,
+  fadeColor,
   shimmerDurationMs,
   fillDurationMs = 500,
   bandWidthFraction = 0.4,
   reducedMotion,
 }: ShimmerProgressBarProps) {
+  const theme = useNativeTheme();
+  const resolvedTrack = trackColor ?? theme.colors["border-default"];
+  const resolvedFill = fillColor ?? theme.colors.primary;
+  const resolvedFade = fadeColor ?? theme.colors.background;
   const systemReducedMotion = useReducedMotion();
   const isReducedMotion = reducedMotion ?? systemReducedMotion;
   const [trackWidth, setTrackWidth] = useState(0);
@@ -83,15 +88,15 @@ export function ShimmerProgressBar({
   return (
     <View
       onLayout={onLayout}
-      style={[styles.track, { backgroundColor: trackColor, borderRadius, height }, style]}
+      style={[styles.track, { backgroundColor: resolvedTrack, borderRadius, height }, style]}
     >
-      <Animated.View style={[styles.fill, { backgroundColor: fillColor, borderRadius }, fillStyle]}>
+      <Animated.View style={[styles.fill, { backgroundColor: resolvedFill, borderRadius }, fillStyle]}>
         {trackWidth > 0 && !isReducedMotion ? (
           <Canvas style={{ height, width: trackWidth }}>
             <Group transform={sweepTransform}>
               <Rect height={height} width={bandWidth} x={0} y={0}>
                 <LinearGradient
-                  colors={[`${fadeColor}00`, `${fadeColor}80`, `${fadeColor}00`]}
+                  colors={[`${resolvedFade}00`, `${resolvedFade}80`, `${resolvedFade}00`]}
                   end={vec(bandWidth, 0)}
                   positions={[0, 0.5, 1]}
                   start={vec(0, 0)}

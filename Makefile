@@ -24,6 +24,7 @@ build:
 
 check: build
 	$(PNPM) exec node src/styles/tokens/scripts/check-foundations.mjs
+	$(PNPM) exec node src/styles/tokens/scripts/check-colors.mjs
 	$(PNPM) exec node src/styles/tokens/scripts/check-source.mjs
 	$(PNPM) exec oxlint src
 	$(PNPM) exec oxfmt src --check

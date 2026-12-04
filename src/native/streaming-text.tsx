@@ -10,6 +10,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { advance, initialState, settleOld } from "./streaming-text-state";
+import { useNativeTheme } from "./theme";
 import { useReducedMotion } from "./use-reduced-motion";
 
 export interface StreamingTextProps {
@@ -72,7 +73,7 @@ function InkCaret({ color, pulseMs }: { color: string; pulseMs: number }) {
 export function StreamingText({
   content,
   style,
-  inkColor = "#C6F432",
+  inkColor,
   dryMs = 1100,
   settleGraceMs = 150,
   settleTickMs = 400,
@@ -80,6 +81,8 @@ export function StreamingText({
   caretPulseMs = 520,
   reducedMotion,
 }: StreamingTextProps) {
+  const theme = useNativeTheme();
+  const ink = inkColor ?? theme.colors.primary;
   const systemReducedMotion = useReducedMotion();
   const isReducedMotion = reducedMotion ?? systemReducedMotion;
   const [state, setState] = useState(() => initialState(content));
@@ -109,9 +112,9 @@ export function StreamingText({
     <Text style={style}>
       {next.settled}
       {next.chunks.map((chunk) => (
-        <InkChunk key={chunk.id} color={inkColor} dryMs={dryMs} text={chunk.text} />
+        <InkChunk key={chunk.id} color={ink} dryMs={dryMs} text={chunk.text} />
       ))}
-      {caret ? <InkCaret color={inkColor} pulseMs={caretPulseMs} /> : null}
+      {caret ? <InkCaret color={ink} pulseMs={caretPulseMs} /> : null}
     </Text>
   );
 }

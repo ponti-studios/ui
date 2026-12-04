@@ -101,7 +101,7 @@
   },
   "control-border": {
     "$type": "color",
-    "$value": "rgb(74, 69, 59)"
+    "$value": "rgb(140, 133, 119)"
   },
   "focus-ring": {
     "$type": "color",
@@ -121,7 +121,7 @@
   },
   "chart-4": {
     "$type": "color",
-    "$value": "rgb(74, 69, 59)"
+    "$value": "rgb(140, 133, 119)"
   },
   "chart-5": {
     "$type": "color",

@@ -24,10 +24,23 @@ const checks = [
     pattern: /(?:text|bg|border)-foreground-foreground\b/,
   },
 ];
+
+// Opaque colour belongs in the token source: components, screens and native
+// styles read roles and never paste a hex or rgb() value. rgba() is allowed
+// because it composes a neutral scrim or wash at runtime. Stories and the token
+// layer itself are the two places a raw value is the point.
+const literalPattern = /(?:#[0-9a-fA-F]{3,8}\b|\brgb\()/;
+const literalExempt = (file) =>
+  file.startsWith(join(sourceDirectory, "styles")) ||
+  file.endsWith(".stories.tsx") ||
+  file.endsWith(".stories.ts");
 const failures = [];
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, "utf8");
+  if (!literalExempt(file) && literalPattern.test(source)) {
+    failures.push(`colour literals: ${relative(sourceDirectory, file)}`);
+  }
   for (const check of checks) {
     if (check.name === "legacy semantic utility classes" && file.endsWith(".css")) continue;
     // Native styles address semantic color tokens through bracket notation;

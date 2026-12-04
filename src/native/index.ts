@@ -41,3 +41,9 @@ export { useReducedMotion } from "./use-reduced-motion";
 export { SignInScreen, type SignInScreenProps } from "./sign-in";
 export { OtpTiles, OTP_LENGTH, type OtpStatus, type OtpTilesProps } from "./otp-tiles";
 export { AUTH_COPY, emailHint, type AuthCopy, type AuthHints } from "./auth-copy";
+export {
+  NativeDock,
+  type NativeDockItem,
+  type NativeDockProps,
+  type NativeDockSearch,
+} from "./dock-nav";

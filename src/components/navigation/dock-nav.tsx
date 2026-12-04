@@ -1,8 +1,8 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
-import { useEffect, useRef, useState } from "react";
 
 import { cn } from "../../lib/utils";
 import { BrandMark } from "./brand-mark";
@@ -172,30 +172,32 @@ export function DockNav({
               </>
             ) : null}
 
-            {items.map((item) =>
-              renderLink(
-                {
-                  className: cn(
-                    "group focus-visible:ring-ring relative flex size-11 items-center justify-center rounded-xl outline-none transition-colors focus-visible:ring-2",
-                    item.active
-                      ? "bg-secondary text-foreground"
-                      : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
-                  ),
-                  "aria-label": item.label,
-                  "aria-current": item.active ? "page" : undefined,
-                  "data-active": item.active ? true : undefined,
-                  children: (
-                    <>
-                      {item.icon}
-                      <span aria-hidden="true" role="presentation" className={tooltip}>
-                        {item.label}
-                      </span>
-                    </>
-                  ),
-                },
-                item,
-              ),
-            )}
+            {items.map((item) => (
+              <Fragment key={item.href}>
+                {renderLink(
+                  {
+                    className: cn(
+                      "group focus-visible:ring-ring relative flex size-11 items-center justify-center rounded-xl outline-none transition-colors focus-visible:ring-2",
+                      item.active
+                        ? "bg-secondary text-foreground"
+                        : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
+                    ),
+                    "aria-label": item.label,
+                    "aria-current": item.active ? "page" : undefined,
+                    "data-active": item.active ? true : undefined,
+                    children: (
+                      <>
+                        {item.icon}
+                        <span aria-hidden="true" role="presentation" className={tooltip}>
+                          {item.label}
+                        </span>
+                      </>
+                    ),
+                  },
+                  item,
+                )}
+              </Fragment>
+            ))}
 
             {search || account ? (
               <span className="bg-border mx-1 h-6 w-px" aria-hidden="true" />

@@ -50,7 +50,7 @@ const DEFAULT_PALETTE = {
   link: "15,23,42",
 };
 
-function readCssVar(name: string, fallback: string) {
+function readCssVar(name: string, fallback = DEFAULT_PALETTE.particle) {
   if (typeof window === "undefined") return fallback;
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return value || fallback;
@@ -86,8 +86,8 @@ function useThemePalette(): ParticleBackgroundPalette {
 
   React.useEffect(() => {
     const resolve = () => {
-      const accent = toRgbTriplet(readCssVar("--color-primary", "#0969da"));
-      const foreground = toRgbTriplet(readCssVar("--color-foreground", "#25292e"));
+      const accent = toRgbTriplet(readCssVar("--color-primary"));
+      const foreground = toRgbTriplet(readCssVar("--color-foreground"));
       setPalette({ particle: accent, link: foreground });
     };
 

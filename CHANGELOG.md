@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.0.2](https://github.com/ponti-studios/ui/compare/ui-v5.0.1...ui-v5.0.2) (2026-12-04)
+
+
+### Bug Fixes
+
+* **native:** take safe-area insets on the sign-in screen ([#67](https://github.com/ponti-studios/ui/issues/67)) ([3c899ce](https://github.com/ponti-studios/ui/commit/3c899ce270cabb48283e6c4a875a0b178bcb5d0e))
+
 ## [5.0.1](https://github.com/ponti-studios/ui/compare/ui-v5.0.0...ui-v5.0.1) (2026-12-04)
 
 

@@ -130,7 +130,7 @@ export function DockNav({
 
       <div
         className={cn(
-          "border-border bg-card/90 pointer-events-auto flex items-center gap-1 rounded-xl border p-1.5 shadow-lg backdrop-blur-2xl transition-all duration-300",
+          "border-border bg-card/90 pointer-events-auto flex items-center gap-1 rounded-full border p-1.5 shadow-lg backdrop-blur-2xl transition-all duration-300",
           searching ? "w-full max-w-2xl" : "w-fit",
         )}
       >
@@ -164,7 +164,7 @@ export function DockNav({
                 <a
                   href={brand.href}
                   aria-label={brand.label ?? "Home"}
-                  className="focus-visible:ring-ring rounded-xl px-2 py-1.5 outline-none focus-visible:ring-2"
+                  className="focus-visible:ring-ring rounded-full px-2 py-1.5 outline-none focus-visible:ring-2"
                 >
                   <BrandMark className="h-7" label={brand.label} />
                 </a>
@@ -177,7 +177,7 @@ export function DockNav({
                 {renderLink(
                   {
                     className: cn(
-                      "group focus-visible:ring-ring relative flex size-11 items-center justify-center rounded-xl outline-none transition-colors focus-visible:ring-2",
+                      "group focus-visible:ring-ring relative flex size-11 items-center justify-center rounded-full outline-none transition-colors focus-visible:ring-2",
                       item.active
                         ? "bg-secondary text-foreground"
                         : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
@@ -208,7 +208,7 @@ export function DockNav({
                 type="button"
                 aria-label={search.label ?? "Search"}
                 onClick={() => (search.onActivate ? search.onActivate() : setSearching(true))}
-                className="text-muted-foreground hover:bg-secondary/60 hover:text-foreground group relative flex size-11 items-center justify-center rounded-xl transition-colors"
+                className="text-muted-foreground hover:bg-secondary/60 hover:text-foreground group relative flex size-11 items-center justify-center rounded-full transition-colors"
               >
                 <Search aria-hidden="true" className="size-5" />
                 <span aria-hidden="true" role="presentation" className={tooltip}>

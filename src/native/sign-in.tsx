@@ -42,6 +42,9 @@ export interface SignInScreenProps {
   mark?: ReactNode;
   /** The wordmark beside the mark. */
   wordmark?: string;
+  /** Safe-area insets from the host, added to the page padding. */
+  topInset?: number;
+  bottomInset?: number;
 }
 
 export function SignInScreen({
@@ -63,6 +66,8 @@ export function SignInScreen({
   fonts,
   mark,
   wordmark = "Hominem",
+  topInset = 0,
+  bottomInset = 0,
 }: SignInScreenProps) {
   const theme = useNativeTheme();
   const text = { ...AUTH_COPY, ...copy } as AuthCopy;
@@ -78,7 +83,10 @@ export function SignInScreen({
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView
-        contentContainerStyle={styles.scroll}
+        contentContainerStyle={[
+          styles.scroll,
+          { paddingTop: 32 + topInset, paddingBottom: 48 + bottomInset },
+        ]}
         keyboardShouldPersistTaps="handled"
         testID="auth-screen"
       >
@@ -228,7 +236,7 @@ function createStyles(theme: NativeTheme, fonts?: { display?: string; sans?: str
   const radius = theme.radii.xl;
   return StyleSheet.create({
     page: { flex: 1, backgroundColor: theme.colors.background },
-    scroll: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 32, paddingBottom: 48 },
+    scroll: { flexGrow: 1, paddingHorizontal: 24 },
     column: { width: "100%", maxWidth: 400, alignSelf: "center", gap: 28 },
     brand: { flexDirection: "row", alignItems: "center", gap: 10 },
     mark: { width: 44, height: 40 },

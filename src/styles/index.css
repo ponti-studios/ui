@@ -14,15 +14,21 @@
 }
 
 /* Tailwind's ring-offset defaults to white, which shows as a bright halo around
-   focus rings in dark mode. Match the offset to the page background instead. */
-*,
-::before,
-::after {
-  --tw-ring-offset-color: var(--background);
-  /* Tailwind v4 resolves a colourless `border` to currentColor. The system's
-     default boundary is the decorative border role; controls opt into
-     `border-input` explicitly. */
-  border-color: var(--border-default);
+   focus rings in dark mode. Match the offset to the page background instead.
+
+   This lives in `@layer base`, not unlayered: an unlayered universal selector
+   outranks every utility, so it silently repainted `border-transparent` (ghost
+   buttons, outline-on-hover) with the default border colour. */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    --tw-ring-offset-color: var(--background);
+    /* Tailwind v4 resolves a colourless `border` to currentColor. The system's
+       default boundary is the decorative border role; controls opt into
+       `border-input` explicitly. */
+    border-color: var(--border-default);
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root:not(.light) {

@@ -1,4 +1,6 @@
 export { AppNavigation, Navigation } from "./app-navigation";
+export { BrandMark } from "./brand-mark";
+export type { BrandMarkProps } from "./brand-mark";
 export type {
   NavigationActionProps,
   NavigationBrandProps,

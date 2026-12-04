@@ -6,6 +6,7 @@ import * as React from "react";
 
 import { cn } from "../../lib/utils";
 import { Slot } from "../../lib/slot";
+import { BrandMark } from "./brand-mark";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "../overlays/sheet";
 import { Button } from "../primitives/button";
 
@@ -220,12 +221,20 @@ function NavigationRoot({
 }
 
 export interface NavigationBrandProps {
-  children: ReactNode;
+  /** Overrides the logo. Leave empty to show the studio mark. */
+  children?: ReactNode;
   className?: string;
 }
 
-/** Always visible, at every viewport width — compose your own link/logo markup directly. */
+/** Always visible, at every viewport width. Empty renders the studio mark. */
 function NavigationBrand({ children, className }: NavigationBrandProps) {
+  if (!children) {
+    return (
+      <div className={cn("flex items-center", className)}>
+        <BrandMark />
+      </div>
+    );
+  }
   return (
     <div className={cn("font-serif flex items-center tracking-tight", className)}>{children}</div>
   );

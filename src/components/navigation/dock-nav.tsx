@@ -1,7 +1,11 @@
 "use client";
 
-import { cn } from "../../lib/utils";
+import { Search } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { cn } from "../../lib/utils";
+import { BrandMark } from "./brand-mark";
 
 export interface DockNavItem {
   href: string;
@@ -15,6 +19,7 @@ export interface DockNavItem {
 export interface DockNavLinkProps {
   className: string;
   children: ReactNode;
+  "aria-label": string;
   "aria-current"?: "page";
   "data-active"?: true;
 }
@@ -25,81 +30,187 @@ export interface DockNavLinkProps {
  */
 export type RenderNavLink = (linkProps: DockNavLinkProps, item: DockNavItem) => ReactElement;
 
+export interface DockNavSearch {
+  /** Placeholder in the expanded dock. */
+  placeholder?: string;
+  /** Accessible name of the search control. */
+  label?: string;
+  /** Rendered in the panel above the dock while search is open. */
+  results?: ReactNode;
+  /** Receives every keystroke so the app can filter its own results. */
+  onQueryChange?: (query: string) => void;
+}
+
 export interface DockNavProps {
   items: DockNavItem[];
+  /** The home affordance at the leading edge. Pass `false` to omit it. */
+  brand?: { href: string; label?: string } | false;
+  /** Adds the inline search; ⌘K opens it from anywhere. */
+  search?: DockNavSearch;
+  /** Trailing content: an avatar, a menu, a CTA. */
+  account?: ReactNode;
   renderLink?: RenderNavLink;
   ariaLabel?: string;
   className?: string;
+  /** Start with the search open. Handy for stories and tests. */
+  defaultSearching?: boolean;
 }
 
-const ease = "motion-safe:ease-[cubic-bezier(.22,1,.36,1)]";
-
-/** Label slot: collapsed until the tab is current, focused, or pressed. */
-const labelOpen = "grid-cols-[1fr] grid-rows-[1fr] opacity-100";
+const tooltip =
+  "border-border bg-popover text-foreground pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-md border px-2 py-1 text-[11px] whitespace-nowrap opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100";
 
 /**
- * Floating glass pill pinned to the bottom of the screen. The current tab
- * always shows its label; the others are icons until focused or pressed, then
- * their label slides open underneath. Pure CSS, no motion library, and no
- * motion at all under `prefers-reduced-motion`.
+ * The navigation. One floating bar pinned to the bottom of the screen:
+ * the mark as home, the destinations as icons with tooltips, search expanding
+ * the dock into a full-width field with results above it, and the account at
+ * the trailing edge. Icons carry the labels; tooltips explain them on hover
+ * and focus.
  *
- * Built for 3 to 5 items on small screens. The pill grows with its items up
- * to the screen width less the gutter, and long labels truncate. Hide it from
- * `lg` up with `className="lg:hidden"`, and give the page `pb-24` so the
- * last content clears the dock.
+ * Give the page `pb-32` so the last content clears the dock.
  */
 export function DockNav({
   items,
+  brand = { href: "/", label: "Home" },
+  search,
+  account,
   renderLink = (linkProps, item) => <a href={item.href} {...linkProps} />,
   ariaLabel = "Main navigation",
   className,
+  defaultSearching = false,
 }: DockNavProps) {
+  const [searching, setSearching] = useState(defaultSearching);
+  const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!search) return;
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearching(true);
+      }
+      if (event.key === "Escape") {
+        setSearching(false);
+        setQuery("");
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [search]);
+
+  useEffect(() => {
+    if (searching) inputRef.current?.focus();
+  }, [searching]);
+
+  const closeSearch = () => {
+    setSearching(false);
+    setQuery("");
+    search?.onQueryChange?.("");
+  };
+
   return (
     <nav
       aria-label={ariaLabel}
       className={cn(
-        "pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(var(--spacing-scale-2),env(safe-area-inset-bottom))]",
+        "pointer-events-none fixed inset-x-0 bottom-0 z-50 flex flex-col items-center px-4 pb-[max(var(--spacing-scale-2),env(safe-area-inset-bottom))]",
         className,
       )}
     >
-      <div className="bg-background supports-[backdrop-filter]:bg-background/70 pointer-events-auto flex w-fit max-w-full items-stretch justify-around gap-1 border-border rounded-full border p-1 shadow-lg supports-[backdrop-filter]:backdrop-blur-2xl supports-[backdrop-filter]:backdrop-saturate-150">
-        {items.map((item) =>
-          renderLink(
-            {
-              className: cn(
-                "group focus-visible:ring-ring relative flex min-h-12 min-w-11 flex-col items-center justify-center rounded-full px-3 no-underline outline-none focus-visible:ring-2 motion-safe:transition-[color,background-color] motion-safe:duration-200",
-                item.active
-                  ? "text-accent-foreground bg-accent shrink-0"
-                  : "text-muted-foreground shrink hover:text-foreground focus-visible:text-foreground focus-visible:bg-accent active:text-foreground",
+      {searching && search?.results ? (
+        <div className="border-border bg-popover pointer-events-auto mx-auto mb-2 w-full max-w-2xl overflow-hidden rounded-xl border shadow-lg">
+          {search.results}
+        </div>
+      ) : null}
+
+      <div
+        className={cn(
+          "border-border bg-card/90 pointer-events-auto flex items-center gap-1 rounded-xl border p-1.5 shadow-lg backdrop-blur-2xl transition-all duration-300",
+          searching ? "w-full max-w-2xl" : "w-fit",
+        )}
+      >
+        {searching && search ? (
+          <>
+            <Search aria-hidden="true" className="text-muted-foreground mx-2 size-4 shrink-0" />
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                search.onQueryChange?.(event.target.value);
+              }}
+              aria-label={search.label ?? "Search"}
+              placeholder={search.placeholder ?? "Search, jump to, or ask…"}
+              className="text-foreground placeholder:text-muted-foreground h-10 w-full min-w-0 flex-1 bg-transparent text-sm outline-none"
+            />
+            <button
+              type="button"
+              onClick={closeSearch}
+              aria-label="Close search"
+              className="border-border text-muted-foreground hover:text-foreground mx-1 shrink-0 rounded-md border px-1.5 py-0.5 text-[11px]"
+            >
+              esc
+            </button>
+          </>
+        ) : (
+          <>
+            {brand ? (
+              <>
+                <a
+                  href={brand.href}
+                  aria-label={brand.label ?? "Home"}
+                  className="focus-visible:ring-ring rounded-xl px-2 py-1.5 outline-none focus-visible:ring-2"
+                >
+                  <BrandMark className="h-7" label={brand.label} />
+                </a>
+                <span className="bg-border mx-1 h-6 w-px" aria-hidden="true" />
+              </>
+            ) : null}
+
+            {items.map((item) =>
+              renderLink(
+                {
+                  className: cn(
+                    "group focus-visible:ring-ring relative flex size-11 items-center justify-center rounded-xl outline-none transition-colors focus-visible:ring-2",
+                    item.active
+                      ? "bg-secondary text-foreground"
+                      : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground",
+                  ),
+                  "aria-label": item.label,
+                  "aria-current": item.active ? "page" : undefined,
+                  "data-active": item.active ? true : undefined,
+                  children: (
+                    <>
+                      {item.icon}
+                      <span aria-hidden="true" role="presentation" className={tooltip}>
+                        {item.label}
+                      </span>
+                    </>
+                  ),
+                },
+                item,
               ),
-              "aria-current": item.active ? "page" : undefined,
-              "data-active": item.active ? true : undefined,
-              children: (
-                <span className="flex min-w-0 max-w-full flex-col items-center">
-                  <span
-                    className={cn(
-                      "motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-focus-visible:scale-110 motion-safe:group-active:scale-95",
-                      ease,
-                    )}
-                  >
-                    {item.icon}
-                  </span>
-                  <span
-                    className={cn(
-                      "grid max-w-full grid-cols-[0fr] grid-rows-[0fr] opacity-0 motion-safe:transition-[grid-template-columns,grid-template-rows,opacity] motion-safe:duration-300 group-focus-visible:grid-cols-[1fr] group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-active:grid-cols-[1fr] group-active:grid-rows-[1fr] group-active:opacity-100",
-                      item.active && labelOpen,
-                      ease,
-                    )}
-                  >
-                    <span className="overflow-hidden text-xs leading-tight font-medium">
-                      <span className="block max-w-24 truncate pt-0.5">{item.label}</span>
-                    </span>
-                  </span>
+            )}
+
+            {search || account ? (
+              <span className="bg-border mx-1 h-6 w-px" aria-hidden="true" />
+            ) : null}
+
+            {search ? (
+              <button
+                type="button"
+                aria-label={search.label ?? "Search"}
+                onClick={() => setSearching(true)}
+                className="text-muted-foreground hover:bg-secondary/60 hover:text-foreground group relative flex size-11 items-center justify-center rounded-xl transition-colors"
+              >
+                <Search aria-hidden="true" className="size-5" />
+                <span aria-hidden="true" role="presentation" className={tooltip}>
+                  {search.label ?? "Search or ask"}
                 </span>
-              ),
-            },
-            item,
-          ),
+              </button>
+            ) : null}
+
+            {account ? <div className="ml-1 flex items-center">{account}</div> : null}
+          </>
         )}
       </div>
     </nav>

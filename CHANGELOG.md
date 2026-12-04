@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.1.0](https://github.com/ponti-studios/ui/compare/ui-v5.0.2...ui-v5.1.0) (2026-12-04)
+
+
+### Features
+
+* **tokens:** enforce the colour contract ([#69](https://github.com/ponti-studios/ui/issues/69)) ([c9ff31a](https://github.com/ponti-studios/ui/commit/c9ff31a6fa6910254be21c6912861774b5609eae))
+
 ## [5.0.2](https://github.com/ponti-studios/ui/compare/ui-v5.0.1...ui-v5.0.2) (2026-12-04)
 
 

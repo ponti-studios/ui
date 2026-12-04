@@ -1,6 +1,33 @@
 // The auth vocabulary, in one place for every React Native surface. A product
 // overrides a string by passing it; it never keeps its own copy of the set.
-export const AUTH_COPY = {
+export interface AuthHints {
+  empty: string;
+  spaces: string;
+  missingAt: string;
+  missingDomain: string;
+  missingExtension: string;
+  shortExtension: string;
+  ready: string;
+  check: string;
+}
+
+export interface AuthCopy {
+  signInTitle: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  sendCode: string;
+  sending: string;
+  verify: string;
+  checking: string;
+  sentTo: string;
+  resendIn: (seconds: number) => string;
+  resend: string;
+  changeEmail: string;
+  codeAccessibilityLabel: string;
+  hints: AuthHints;
+}
+
+export const AUTH_COPY: AuthCopy = {
   signInTitle: "Sign in",
   emailLabel: "Email address",
   emailPlaceholder: "you@example.com",
@@ -23,14 +50,15 @@ export const AUTH_COPY = {
     ready: "Looks good. Press enter to send",
     check: "Check the address",
   },
-} as const;
-
-export type AuthCopy = typeof AUTH_COPY;
+};
 
 // Where the address stands: structural hints while it is being typed, and the
 // last word only once the same validation the send button uses agrees.
-export function emailHint(email: string, valid: boolean): string {
-  const hints = AUTH_COPY.hints;
+export function emailHint(
+  email: string,
+  valid: boolean,
+  hints: AuthHints = AUTH_COPY.hints,
+): string {
   if (!email) {
     return hints.empty;
   }

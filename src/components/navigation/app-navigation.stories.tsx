@@ -4,6 +4,7 @@ import { userEvent, within } from "storybook/test";
 
 import { Button } from "../primitives/button";
 import { Navigation } from "./app-navigation";
+import { BrandMark } from "./brand-mark";
 
 const meta: Meta<typeof Navigation> = {
   title: "Navigation/AppNavigation",
@@ -49,7 +50,9 @@ export const Default: Story = {
     <>
       <Navigation>
         <Navigation.Brand>
-          <a href="/">Acme</a>
+          <a href="/" aria-label="Hominem">
+            <BrandMark />
+          </a>
         </Navigation.Brand>
 
         <Navigation.List>
@@ -76,7 +79,9 @@ export const NoCta: Story = {
     <>
       <Navigation>
         <Navigation.Brand>
-          <a href="/">Acme</a>
+          <a href="/" aria-label="Hominem">
+            <BrandMark />
+          </a>
         </Navigation.Brand>
         <Navigation.List>
           {defaultLinks.map((link) => (
@@ -147,7 +152,9 @@ export const WithExtraContent: Story = {
     <>
       <Navigation>
         <Navigation.Brand>
-          <a href="/">Acme</a>
+          <a href="/" aria-label="Hominem">
+            <BrandMark />
+          </a>
         </Navigation.Brand>
 
         <Navigation.List>
@@ -189,7 +196,9 @@ export const Nokia: Story = {
     <>
       <Navigation variant="nokia">
         <Navigation.Brand>
-          <a href="/">Acme</a>
+          <a href="/" aria-label="Hominem">
+            <BrandMark />
+          </a>
         </Navigation.Brand>
 
         <Navigation.List>
@@ -245,7 +254,9 @@ export const WithSearch: Story = {
   render: () => (
     <Navigation search={{ placeholder: "Search, jump to, or ask…", results: searchResults }}>
       <Navigation.Brand>
-        <a href="/">Acme</a>
+        <a href="/" aria-label="Hominem">
+          <BrandMark />
+        </a>
       </Navigation.Brand>
 
       <Navigation.List>

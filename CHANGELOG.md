@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.1](https://github.com/ponti-studios/ui/compare/ui-v6.2.0...ui-v6.2.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **navigation:** key the dock's items ([#85](https://github.com/ponti-studios/ui/issues/85)) ([91615df](https://github.com/ponti-studios/ui/commit/91615df313cdc6823503f5e93a8a8aa4b9fd95e1))
+
 ## [6.2.0](https://github.com/ponti-studios/ui/compare/ui-v6.1.1...ui-v6.2.0) (2026-12-04)
 
 

@@ -30,7 +30,7 @@ export const Default: Story = {
             </label>
             <input
               id="popover-width"
-              className="col-span-2 h-8 rounded border px-2 text-sm"
+              className="border-input col-span-2 h-8 rounded-xl border px-2 text-sm"
               defaultValue="100%"
             />
           </div>
@@ -40,7 +40,7 @@ export const Default: Story = {
             </label>
             <input
               id="popover-height"
-              className="col-span-2 h-8 rounded border px-2 text-sm"
+              className="border-input col-span-2 h-8 rounded-xl border px-2 text-sm"
               defaultValue="25px"
             />
           </div>

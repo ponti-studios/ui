@@ -90,7 +90,9 @@ export function ShimmerProgressBar({
       onLayout={onLayout}
       style={[styles.track, { backgroundColor: resolvedTrack, borderRadius, height }, style]}
     >
-      <Animated.View style={[styles.fill, { backgroundColor: resolvedFill, borderRadius }, fillStyle]}>
+      <Animated.View
+        style={[styles.fill, { backgroundColor: resolvedFill, borderRadius }, fillStyle]}
+      >
         {trackWidth > 0 && !isReducedMotion ? (
           <Canvas style={{ height, width: trackWidth }}>
             <Group transform={sweepTransform}>

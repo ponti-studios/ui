@@ -9,7 +9,10 @@ const read = (name) => JSON.parse(readFileSync(new URL(name, source), "utf8"));
 const light = read("light.tokens.json");
 const dark = read("dark.tokens.json");
 
-const roles = (doc) => Object.keys(doc).filter((key) => !key.startsWith("$")).sort();
+const roles = (doc) =>
+  Object.keys(doc)
+    .filter((key) => !key.startsWith("$"))
+    .sort();
 
 const resolve = (doc, value, seen = new Set()) => {
   const alias = /^\{(.+)\}$/.exec(value);
@@ -94,7 +97,10 @@ for (const [foreground, background, minimum] of pairs) {
       failures.push(`${mode}: ${foreground} on ${background} references an unknown role`);
       continue;
     }
-    const ratio = contrast(resolve(doc, doc[foreground].$value), resolve(doc, doc[background].$value));
+    const ratio = contrast(
+      resolve(doc, doc[foreground].$value),
+      resolve(doc, doc[background].$value),
+    );
     if (ratio < minimum) {
       failures.push(
         `${mode}: ${foreground} on ${background} is ${ratio.toFixed(2)}:1, needs ${minimum}:1`,

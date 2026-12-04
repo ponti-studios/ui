@@ -1,5 +1,25 @@
 # Changelog
 
+## [6.0.0](https://github.com/ponti-studios/ui/compare/ui-v5.1.0...ui-v6.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **navigation:** the navigation changes shape, type and spacing visually.
+* **tokens:** control radii and the status/chart values change visually.
+
+### Features
+
+* **navigation:** island bar, editorial wordmark, full-banner search ([#77](https://github.com/ponti-studios/ui/issues/77)) ([72645c5](https://github.com/ponti-studios/ui/commit/72645c5324f201439d32407d349f00077c121f0e))
+* **navigation:** three navigation concepts for review ([#76](https://github.com/ponti-studios/ui/issues/76)) ([5754be7](https://github.com/ponti-studios/ui/commit/5754be7d7fd7f318af6f2c8c9a365b56e34d3903))
+* **primitives:** capsule badges and a segmented control on the identity ([#74](https://github.com/ponti-studios/ui/issues/74)) ([b4ef4a2](https://github.com/ponti-studios/ui/commit/b4ef4a225b949e77cb552f0a113dffbd1b38dcf7))
+* **tokens:** one 12px control radius, brand statuses, categorical charts ([#72](https://github.com/ponti-studios/ui/issues/72)) ([0d9b218](https://github.com/ponti-studios/ui/commit/0d9b21894584655d4f8dc407718a36bd6b762bb8))
+
+
+### Bug Fixes
+
+* **styles:** default borders to the border role; tabs at 12 ([#75](https://github.com/ponti-studios/ui/issues/75)) ([fb27cfd](https://github.com/ponti-studios/ui/commit/fb27cfd3c69bf799e471137a7e1f13d4ee9b5857))
+
 ## [5.1.0](https://github.com/ponti-studios/ui/compare/ui-v5.0.2...ui-v5.1.0) (2026-12-04)
 
 

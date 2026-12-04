@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.2.0](https://github.com/ponti-studios/ui/compare/ui-v6.1.1...ui-v6.2.0) (2026-12-04)
+
+
+### Features
+
+* **navigation:** let the app own the dock's search ([#83](https://github.com/ponti-studios/ui/issues/83)) ([9fd83cc](https://github.com/ponti-studios/ui/commit/9fd83cc50e4f38a75ad0dcea9c498ac58442c788))
+
 ## [6.1.1](https://github.com/ponti-studios/ui/compare/ui-v6.1.0...ui-v6.1.1) (2026-12-04)
 
 

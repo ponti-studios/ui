@@ -30,6 +30,7 @@ check: build
 	$(PNPM) exec oxlint src
 	$(PNPM) exec oxfmt src --check
 	$(PNPM) exec node registry/scripts/build-registry.mjs --check
+	$(PNPM) exec node test/native/check-worklets.mjs
 
 test-consumers: build
 	$(PNPM) exec node test/consumers/check.mjs

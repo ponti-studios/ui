@@ -18,6 +18,10 @@ const externalPackages = [
 export default defineConfig({
   build: {
     emptyOutDir: false,
+    // Apps minify their own bundles. Minifying here renames imports such as
+    // `useDerivedValue`, and Reanimated's Babel plugin only workletizes callbacks
+    // passed to hooks it recognises by name.
+    minify: false,
     lib: {
       entry: {
         index: "src/package-index.ts",

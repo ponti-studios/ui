@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.2](https://github.com/ponti-studios/ui/compare/ui-v6.3.1...ui-v6.3.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **native:** keep Reanimated hook names in the published build ([#92](https://github.com/ponti-studios/ui/issues/92)) ([438fd01](https://github.com/ponti-studios/ui/commit/438fd01dc77d65436799c4030af2d3eca6241b73))
+
 ## [6.3.1](https://github.com/ponti-studios/ui/compare/ui-v6.3.0...ui-v6.3.1) (2026-12-04)
 
 

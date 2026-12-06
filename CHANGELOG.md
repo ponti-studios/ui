@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.1](https://github.com/ponti-studios/ui/compare/ui-v6.4.0...ui-v6.4.1) (2026-12-06)
+
+
+### Bug Fixes
+
+* **layout:** keep ScrollArea fades right when its content changes ([#96](https://github.com/ponti-studios/ui/issues/96)) ([0a9f476](https://github.com/ponti-studios/ui/commit/0a9f47622e134264f8930b6b19f079eb312d6899))
+
 ## [6.4.0](https://github.com/ponti-studios/ui/compare/ui-v6.3.2...ui-v6.4.0) (2026-12-06)
 
 

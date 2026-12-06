@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.0](https://github.com/ponti-studios/ui/compare/ui-v6.3.2...ui-v6.4.0) (2026-12-06)
+
+
+### Features
+
+* **layout:** fade ScrollArea edges that hide content ([#94](https://github.com/ponti-studios/ui/issues/94)) ([295cc49](https://github.com/ponti-studios/ui/commit/295cc497a8c7ea80945d410b43650af505fb0677))
+
 ## [6.3.2](https://github.com/ponti-studios/ui/compare/ui-v6.3.1...ui-v6.3.2) (2026-12-05)
 
 

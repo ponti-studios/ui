@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, waitFor } from "storybook/test";
 import { ScrollArea } from "./scroll-area";
 
 const meta = {
@@ -88,4 +89,93 @@ export const ScreenshotsGallery: Story = {
       </ScrollArea>
     </div>
   ),
+};
+
+const suggestions = [
+  "add book the dentist",
+  "what's due this week?",
+  "push the flights to Monday",
+  "mark the call done",
+  "delete the gym one",
+  "move it to Thursday",
+];
+
+function Chips({ labels, fade }: { labels: string[]; fade?: boolean }) {
+  return (
+    <div className="w-96 max-w-full px-10 py-6">
+      <ScrollArea fade={fade}>
+        {labels.map((label) => (
+          <button
+            key={label}
+            type="button"
+            className="bg-card mr-2 min-h-11 shrink-0 rounded-full border px-4 text-sm whitespace-nowrap"
+          >
+            {label}
+          </button>
+        ))}
+      </ScrollArea>
+    </div>
+  );
+}
+
+/** The scroller and its two glows, found from the first chip. */
+function parts(first: HTMLElement) {
+  const viewport = first.parentElement as HTMLElement;
+  const root = viewport.parentElement as HTMLElement;
+  const glow = (side: "start" | "end") =>
+    root.querySelector<HTMLElement>(`[data-slot="scroll-area-glow-${side}"]`);
+  return { viewport, glow };
+}
+
+async function expectFades(first: HTMLElement, start: boolean, end: boolean) {
+  const { viewport, glow } = parts(first);
+  await waitFor(async () => {
+    await expect(viewport.hasAttribute("data-overflow-x-start")).toBe(start);
+    await expect(viewport.hasAttribute("data-overflow-x-end")).toBe(end);
+    await expect(getComputedStyle(glow("start")!).opacity).toBe(start ? "1" : "0");
+    await expect(getComputedStyle(glow("end")!).opacity).toBe(end ? "1" : "0");
+  });
+}
+
+export const FadeAtStart: Story = {
+  render: () => <Chips labels={suggestions} />,
+  play: async ({ canvas }) => {
+    await expectFades(canvas.getByRole("button", { name: suggestions[0] }), false, true);
+  },
+};
+
+export const FadeInMiddle: Story = {
+  render: () => <Chips labels={suggestions} />,
+  play: async ({ canvas }) => {
+    const first = canvas.getByRole("button", { name: suggestions[0] });
+    const { viewport } = parts(first);
+    viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+    await expectFades(first, true, true);
+  },
+};
+
+export const FadeAtEnd: Story = {
+  render: () => <Chips labels={suggestions} />,
+  play: async ({ canvas }) => {
+    const first = canvas.getByRole("button", { name: suggestions[0] });
+    const { viewport } = parts(first);
+    viewport.scrollLeft = viewport.scrollWidth;
+    await expectFades(first, true, false);
+  },
+};
+
+export const NothingHidden: Story = {
+  render: () => <Chips labels={suggestions.slice(0, 1)} />,
+  play: async ({ canvas }) => {
+    await expectFades(canvas.getByRole("button", { name: suggestions[0] }), false, false);
+  },
+};
+
+export const FadeOff: Story = {
+  render: () => <Chips labels={suggestions} fade={false} />,
+  play: async ({ canvas }) => {
+    const { viewport, glow } = parts(canvas.getByRole("button", { name: suggestions[0] }));
+    await expect(glow("start")).toBeNull();
+    await expect(getComputedStyle(viewport).maskImage).toBe("none");
+  },
 };

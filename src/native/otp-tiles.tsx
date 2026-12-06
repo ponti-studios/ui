@@ -114,7 +114,17 @@ function createStyles(theme: NativeTheme) {
       fontWeight: "600",
       color: theme.colors["text-primary"],
     },
-    caret: { width: 2, height: 26, borderRadius: 1 },
+    // Out of flow on purpose: as a sibling of the (empty) digit Text it stacked
+    // under that line box and rode low. Inner height is 58 (60 minus borders),
+    // so top 16 centers the 26pt caret; alignSelf centers it across.
+    caret: {
+      position: "absolute",
+      top: 16,
+      alignSelf: "center",
+      width: 2,
+      height: 26,
+      borderRadius: 1,
+    },
     hiddenInput: { position: "absolute", width: 1, height: 1, opacity: 0 },
   });
 }

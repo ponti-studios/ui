@@ -205,6 +205,25 @@
     linear-gradient(to top, transparent, black var(--scroll-fade-size, 16px))
   );
 }
+/* ScrollArea's mask: each side fades only while Base UI reports content
+ * hidden past it. */
+@utility scroll-area-fade-x {
+  --scroll-area-fade-start: 0px;
+  --scroll-area-fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black var(--scroll-area-fade-start),
+    black calc(100% - var(--scroll-area-fade-end)),
+    transparent
+  );
+  &[data-overflow-x-start] {
+    --scroll-area-fade-start: var(--scroll-fade-size, 40px);
+  }
+  &[data-overflow-x-end] {
+    --scroll-area-fade-end: var(--scroll-fade-size, 40px);
+  }
+}
 @utility scroll-fade-none {
   --scroll-fade-mask: none;
 }

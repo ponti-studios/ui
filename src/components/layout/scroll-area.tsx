@@ -8,6 +8,12 @@ import { cn } from "../../lib/utils";
 interface ScrollAreaProps extends React.ComponentProps<typeof ScrollAreaPrimitive.Root> {
   orientation?: "horizontal" | "vertical";
   snap?: "start" | "center" | "none";
+  /**
+   * Horizontal only. Fades content, with a soft primary-tinted glow, on each
+   * side that has more to scroll to. The glow paints outside the box, so an
+   * ancestor with `overflow: hidden` will cut it into a hard edge.
+   */
+  fade?: boolean;
 }
 
 /**
@@ -33,13 +39,28 @@ const scrollbarClassName = cn(
   "data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col",
 );
 
+/**
+ * A zero-width box that is all shadow: soft on every side, and shadows never
+ * add scrollable overflow, so it can spill past the edge without making the
+ * page scroll sideways.
+ */
+const glowClassName = cn(
+  "pointer-events-none absolute inset-y-1/4 w-0 opacity-0 transition-opacity duration-150 ease-out",
+  "shadow-[0_0_24px_14px_color-mix(in_srgb,var(--primary)_20%,transparent)]",
+);
+
 const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
-  ({ className, children, orientation = "horizontal", snap = "none", ...props }, ref) => {
+  (
+    { className, children, orientation = "horizontal", snap = "none", fade = true, ...props },
+    ref,
+  ) => {
+    const fades = fade && orientation === "horizontal";
     return (
       <ScrollAreaPrimitive.Root
         ref={ref}
         className={cn(
-          "relative flex overflow-hidden",
+          "group/scroll-area relative flex min-w-0",
+          !fades && "overflow-hidden",
           orientation === "horizontal" ? "flex-row" : "flex-col",
           className,
         )}
@@ -47,7 +68,8 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
       >
         <ScrollAreaPrimitive.Viewport
           className={cn(
-            "scrollbar-hide flex overflow-auto",
+            "scrollbar-hide flex overflow-auto rounded-[inherit]",
+            fades && "scroll-area-fade-x",
             orientation === "horizontal" ? "min-w-0 flex-1 flex-row" : "min-h-0 flex-1 flex-col",
             snap !== "none" && (orientation === "horizontal" ? "snap-x" : "snap-y"),
             snap !== "none" && "snap-mandatory",
@@ -63,6 +85,26 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
             });
           })}
         </ScrollAreaPrimitive.Viewport>
+        {fades && (
+          <>
+            <div
+              aria-hidden="true"
+              data-slot="scroll-area-glow-start"
+              className={cn(
+                glowClassName,
+                "left-0 group-data-[overflow-x-start]/scroll-area:opacity-100",
+              )}
+            />
+            <div
+              aria-hidden="true"
+              data-slot="scroll-area-glow-end"
+              className={cn(
+                glowClassName,
+                "right-0 group-data-[overflow-x-end]/scroll-area:opacity-100",
+              )}
+            />
+          </>
+        )}
         <ScrollAreaPrimitive.Scrollbar orientation="horizontal" className={scrollbarClassName}>
           <ScrollAreaPrimitive.Thumb className="bg-foreground/40 hover:bg-foreground/60 relative flex-1 rounded-full transition-colors duration-150 ease" />
         </ScrollAreaPrimitive.Scrollbar>

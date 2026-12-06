@@ -335,6 +335,9 @@ composed directly as children:
 
 - **Props:** `orientation` (`horizontal` | `vertical`), `snap` (`start` | `center` | `none`).
 - Scrollbar hidden by default. Optional CSS snap points.
+- Horizontal areas fade, with a soft `--primary` glow, only on a side with
+  hidden content. `fade={false}` turns it off. The glow paints outside the box,
+  so don't wrap it in `overflow: hidden`.
 
 ### SurfacePanel
 

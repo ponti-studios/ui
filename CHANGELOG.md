@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.2](https://github.com/ponti-studios/ui/compare/ui-v6.4.1...ui-v6.4.2) (2026-12-06)
+
+
+### Bug Fixes
+
+* **native:** center the caret in the OTP tiles ([#98](https://github.com/ponti-studios/ui/issues/98)) ([598fe65](https://github.com/ponti-studios/ui/commit/598fe65abe262a9304afce2223459ab92a7c95bc))
+
 ## [6.4.1](https://github.com/ponti-studios/ui/compare/ui-v6.4.0...ui-v6.4.1) (2026-12-06)
 
 

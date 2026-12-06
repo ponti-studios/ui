@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import * as React from "react";
 import { expect, waitFor } from "storybook/test";
 import { ScrollArea } from "./scroll-area";
 
@@ -120,7 +121,7 @@ function Chips({ labels, fade }: { labels: string[]; fade?: boolean }) {
 
 /** The scroller and its two glows, found from the first chip. */
 function parts(first: HTMLElement) {
-  const viewport = first.parentElement as HTMLElement;
+  const viewport = first.parentElement!.parentElement as HTMLElement;
   const root = viewport.parentElement as HTMLElement;
   const glow = (side: "start" | "end") =>
     root.querySelector<HTMLElement>(`[data-slot="scroll-area-glow-${side}"]`);
@@ -168,6 +169,29 @@ export const NothingHidden: Story = {
   render: () => <Chips labels={suggestions.slice(0, 1)} />,
   play: async ({ canvas }) => {
     await expectFades(canvas.getByRole("button", { name: suggestions[0] }), false, false);
+  },
+};
+
+function LateChips() {
+  const [labels, setLabels] = React.useState(suggestions.slice(0, 1));
+  return (
+    <>
+      <button type="button" onClick={() => setLabels(suggestions)}>
+        Load the rest
+      </button>
+      <Chips labels={labels} />
+    </>
+  );
+}
+
+/** Items that arrive after mount, without the box changing size, still get a fade. */
+export const FadeForLateContent: Story = {
+  render: () => <LateChips />,
+  play: async ({ canvas, userEvent }) => {
+    const first = canvas.getByRole("button", { name: suggestions[0] });
+    await expectFades(first, false, false);
+    await userEvent.click(canvas.getByRole("button", { name: "Load the rest" }));
+    await expectFades(first, false, true);
   },
 };
 

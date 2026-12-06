@@ -75,15 +75,27 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
             snap !== "none" && "snap-mandatory",
           )}
         >
-          {React.Children.map(children, (child) => {
-            if (!React.isValidElement(child)) return child;
-            return React.cloneElement(child as React.ReactElement<{ className?: string }>, {
-              className: cn(
-                SNAP_ALIGN_CLASS_NAME[snap],
-                (child.props as { className?: string }).className,
-              ),
-            });
-          })}
+          {/* Base UI re-measures overflow when this box resizes; without it, items that
+              arrive after mount never update the fades or the scrollbar. */}
+          <ScrollAreaPrimitive.Content
+            className={cn(
+              "flex flex-[1_0_auto]",
+              orientation === "horizontal" ? "flex-row" : "flex-col",
+            )}
+            // Base UI asks for at least the content's width, which would stop text
+            // in a vertical list from wrapping or truncating.
+            style={orientation === "vertical" ? { minWidth: 0 } : undefined}
+          >
+            {React.Children.map(children, (child) => {
+              if (!React.isValidElement(child)) return child;
+              return React.cloneElement(child as React.ReactElement<{ className?: string }>, {
+                className: cn(
+                  SNAP_ALIGN_CLASS_NAME[snap],
+                  (child.props as { className?: string }).className,
+                ),
+              });
+            })}
+          </ScrollAreaPrimitive.Content>
         </ScrollAreaPrimitive.Viewport>
         {fades && (
           <>

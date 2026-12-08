@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.5.0](https://github.com/ponti-studios/ui/compare/ui-v6.4.2...ui-v6.5.0) (2026-12-08)
+
+
+### Features
+
+* **feedback:** add Toast ([#100](https://github.com/ponti-studios/ui/issues/100)) ([3a6a997](https://github.com/ponti-studios/ui/commit/3a6a99732b42ed5b4055effefba4e2458b616aa6))
+
 ## [6.4.2](https://github.com/ponti-studios/ui/compare/ui-v6.4.1...ui-v6.4.2) (2026-12-06)
 
 

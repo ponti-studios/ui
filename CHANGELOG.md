@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.0](https://github.com/ponti-studios/ui/compare/ui-v6.5.0...ui-v6.6.0) (2026-12-10)
+
+
+### Features
+
+* **forms:** make DatePicker a single line ([#102](https://github.com/ponti-studios/ui/issues/102)) ([b13b1cd](https://github.com/ponti-studios/ui/commit/b13b1cda075fb1856b232908e8ba5382a8d70050))
+
 ## [6.5.0](https://github.com/ponti-studios/ui/compare/ui-v6.4.2...ui-v6.5.0) (2026-12-08)
 
 

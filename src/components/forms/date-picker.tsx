@@ -2,7 +2,7 @@
 
 import { CalendarIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
-import type { ChangeEvent, RefObject } from "react";
+import type { ChangeEvent, InputHTMLAttributes, RefObject } from "react";
 
 import { cn } from "../../lib/utils";
 import { useUiText } from "../../translations/ui-provider";
@@ -53,14 +53,15 @@ export type DatePickerProps = SingleDatePickerProps | RangeDatePickerProps;
 
 const LABEL_CLASS = "text-foreground text-sm font-medium";
 const REQUIRED_CLASS = "after:text-destructive-text after:ml-0.5 after:content-['*']";
-const SUBLABEL_CLASS = "text-muted-foreground text-xs font-medium";
+// The whole field is one bordered line, so the box carries focus, error and disabled looks.
 const FIELD_CLASS =
-  "bg-background text-foreground border-input h-10 w-full min-w-0 appearance-none border px-3 py-1 text-sm transition-colors " +
-  "[&::-webkit-calendar-picker-indicator]:appearance-none [&::-webkit-calendar-picker-indicator]:opacity-0 " +
-  "placeholder:text-muted-foreground " +
-  "focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none " +
-  "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 " +
-  "aria-invalid:ring-destructive/20 aria-invalid:border-destructive";
+  "bg-background border-input flex min-h-10 w-full min-w-0 items-center gap-2 rounded-xl border pr-0.5 pl-3 transition-colors " +
+  "focus-within:ring-ring focus-within:ring-2 focus-within:ring-offset-2 " +
+  "has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-destructive";
+// A date input ignores text-align, so it is sized to its text (in em, so it follows the font).
+const INPUT_CLASS =
+  "text-foreground w-[6em] min-w-0 shrink-0 appearance-none bg-transparent text-sm tabular-nums outline-none " +
+  "[&::-webkit-calendar-picker-indicator]:hidden disabled:cursor-not-allowed";
 
 /**
  * DatePickerIcon — the brand calendar glyph. The browser's own picker
@@ -93,10 +94,47 @@ function DatePickerIcon({
           input.focus();
         }
       }}
-      className="border-input bg-background text-foreground focus-visible:outline-ring flex size-10 shrink-0 items-center justify-center rounded-l-xl border focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="text-muted-foreground hover:text-foreground focus-visible:outline-ring -my-px -ml-2.5 flex h-9 w-8 shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 disabled:pointer-events-none"
     >
       <CalendarIcon className="size-4" aria-hidden />
     </button>
+  );
+}
+
+/** One line: the label on the left, the date and its calendar button on the right. */
+function DateLine({
+  label,
+  iconLabel,
+  inputRef,
+  required,
+  ...input
+}: InputHTMLAttributes<HTMLInputElement> & {
+  label?: string;
+  iconLabel: string;
+  inputRef: RefObject<HTMLInputElement | null>;
+}) {
+  return (
+    <div data-slot="date-picker-field" className={FIELD_CLASS}>
+      {label ? (
+        <label
+          htmlFor={input.id}
+          className={cn(
+            "text-muted-foreground min-w-0 flex-1 truncate text-sm",
+            required && REQUIRED_CLASS,
+          )}
+        >
+          {label}
+        </label>
+      ) : null}
+      <input
+        {...input}
+        ref={inputRef}
+        type="date"
+        required={required}
+        className={cn(INPUT_CLASS, !label && "mr-auto")}
+      />
+      <DatePickerIcon inputRef={inputRef} disabled={input.disabled} ariaLabel={iconLabel} />
+    </div>
   );
 }
 
@@ -135,30 +173,22 @@ function SingleDatePicker({
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
-      {label ? (
-        <label htmlFor={inputId} className={cn(LABEL_CLASS, required && REQUIRED_CLASS)}>
-          {label}
-        </label>
-      ) : null}
-      <div className="flex w-full items-center">
-        <DatePickerIcon inputRef={inputRef} disabled={disabled} ariaLabel={openDatePickerLabel} />
-        <input
-          ref={inputRef}
-          id={inputId}
-          name={name}
-          type="date"
-          value={isControlled ? inputValue : undefined}
-          defaultValue={isControlled ? undefined : inputValue}
-          onChange={handleChange}
-          disabled={disabled}
-          required={required}
-          min={min}
-          max={max}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
-          className={cn(FIELD_CLASS, "rounded-l-none rounded-r-xl border-l-0")}
-        />
-      </div>
+      <DateLine
+        label={label}
+        iconLabel={openDatePickerLabel}
+        inputRef={inputRef}
+        id={inputId}
+        name={name}
+        value={isControlled ? inputValue : undefined}
+        defaultValue={isControlled ? undefined : inputValue}
+        onChange={handleChange}
+        disabled={disabled}
+        required={required}
+        min={min}
+        max={max}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
+      />
       {error ? (
         <p id={errorId} role="alert" className="text-destructive-text text-sm">
           {error}
@@ -218,54 +248,38 @@ function RangeDatePicker({
     <div className={cn("flex flex-col gap-1.5", className)}>
       {label ? <span className={cn(LABEL_CLASS, required && REQUIRED_CLASS)}>{label}</span> : null}
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-1">
-          <label htmlFor={startId} className={SUBLABEL_CLASS}>
-            {fromLabel}
-          </label>
-          <div className="flex w-full items-center">
-            <DatePickerIcon inputRef={startRef} disabled={disabled} ariaLabel={fromLabel} />
-            <input
-              ref={startRef}
-              id={startId}
-              name={startName}
-              type="date"
-              value={isControlled ? from : undefined}
-              defaultValue={isControlled ? undefined : from}
-              onChange={handleChange("from")}
-              disabled={disabled}
-              required={required}
-              min={min}
-              max={to || max || undefined}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
-              className={cn(FIELD_CLASS, "rounded-l-none rounded-r-xl border-l-0")}
-            />
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col gap-1">
-          <label htmlFor={endId} className={SUBLABEL_CLASS}>
-            {toLabel}
-          </label>
-          <div className="flex w-full items-center">
-            <DatePickerIcon inputRef={endRef} disabled={disabled} ariaLabel={toLabel} />
-            <input
-              ref={endRef}
-              id={endId}
-              name={endName}
-              type="date"
-              value={isControlled ? to : undefined}
-              defaultValue={isControlled ? undefined : to}
-              onChange={handleChange("to")}
-              disabled={disabled}
-              required={required}
-              min={from || min || undefined}
-              max={max}
-              aria-invalid={error ? true : undefined}
-              aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
-              className={cn(FIELD_CLASS, "rounded-l-none rounded-r-xl border-l-0")}
-            />
-          </div>
-        </div>
+        <DateLine
+          label={fromLabel}
+          iconLabel={fromLabel}
+          inputRef={startRef}
+          id={startId}
+          name={startName}
+          value={isControlled ? from : undefined}
+          defaultValue={isControlled ? undefined : from}
+          onChange={handleChange("from")}
+          disabled={disabled}
+          required={required}
+          min={min}
+          max={to || max || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
+        />
+        <DateLine
+          label={toLabel}
+          iconLabel={toLabel}
+          inputRef={endRef}
+          id={endId}
+          name={endName}
+          value={isControlled ? to : undefined}
+          defaultValue={isControlled ? undefined : to}
+          onChange={handleChange("to")}
+          disabled={disabled}
+          required={required}
+          min={from || min || undefined}
+          max={max}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : helpText ? descriptionId : undefined}
+        />
       </div>
       {error ? (
         <p id={errorId} role="alert" className="text-destructive-text text-sm">

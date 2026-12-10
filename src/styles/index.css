@@ -416,7 +416,12 @@
     min-inline-size: var(--spacing-scale-11);
   }
 
-  :where([data-slot="input"], [data-slot="select-trigger"], [data-slot="textarea"]) {
+  :where(
+    [data-slot="input"],
+    [data-slot="select-trigger"],
+    [data-slot="textarea"],
+    [data-slot="date-picker-field"]
+  ) {
     min-block-size: var(--spacing-scale-11);
   }
 

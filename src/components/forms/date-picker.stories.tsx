@@ -65,6 +65,18 @@ export const Controlled: Story = {
   },
 };
 
+export const WithoutLabel: Story = {
+  render: () => (
+    <label className="flex flex-col gap-1.5 text-sm">
+      From date
+      <DatePicker name="startDate" defaultValue="2020-01-15" />
+    </label>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(dateValue(canvasElement, "startDate")).toBe("2020-01-15");
+  },
+};
+
 export const Disabled: Story = {
   args: {
     name: "startDate",

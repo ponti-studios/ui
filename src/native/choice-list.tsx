@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from "react-native";
 
+import { choiceHint } from "./choice-hint";
 import { FormGroup } from "./form";
 
 /** The colors a choice list needs. Each app passes its own theme, so the list stays theme-free. */
@@ -12,7 +13,13 @@ export type ChoiceListColors = {
   border: string;
 };
 
-export type ChoiceOption<T extends string = string> = { id: T; name: string; note?: string };
+export type ChoiceOption<T extends string = string> = {
+  id: T;
+  name: string;
+  note?: string;
+  /** A third, quieter line under the note, for a fact about the choice such as its price. */
+  detail?: string;
+};
 
 export interface ChoiceListProps<T extends string = string> {
   options: readonly ChoiceOption<T>[];
@@ -84,7 +91,7 @@ export function ChoiceList<T extends string>({
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             accessibilityLabel={option.name}
-            accessibilityHint={option.note}
+            accessibilityHint={choiceHint(option)}
             onPress={() => onSelect(option.id)}
             testID={testIDPrefix ? `${testIDPrefix}-${option.id}` : undefined}
             style={[
@@ -100,6 +107,11 @@ export function ChoiceList<T extends string>({
               <Text style={[styles.name, { color: colors.foreground }]}>{option.name}</Text>
               {option.note ? (
                 <Text style={[styles.note, { color: colors.mutedForeground }]}>{option.note}</Text>
+              ) : null}
+              {option.detail ? (
+                <Text style={[styles.detail, { color: colors.mutedForeground }]}>
+                  {option.detail}
+                </Text>
               ) : null}
             </View>
             {checkPosition === "trailing" ? check : null}
@@ -122,6 +134,7 @@ const styles = StyleSheet.create({
   text: { flex: 1, gap: 2 },
   name: { fontSize: 16, fontWeight: "600" },
   note: { fontSize: 13 },
+  detail: { fontSize: 12, opacity: 0.8 },
   checkSlot: { width: 20, alignItems: "center" },
   check: { fontSize: 17, fontWeight: "700" },
 });

@@ -33,6 +33,10 @@ Pass/fail rules for how primitives assemble into a screen.
     background. Pick the lowest shadow that achieves the separation.
 13. If two rows on one screen carry a container, they share the same treatment
     — never a mix of bordered and unbordered rows on one list.
+    13a. Items in a list or option group never get their own rounded border,
+    ring, or container. The group gets one bordered container, and its items
+    are separated by hairline dividers. Selection is a check or a light wash —
+    never a ring or a bordered box around each item.
 14. Gradients and purely decorative shadows are prohibited. A shadow exists
     to separate a surface, not to decorate it. Borders use `--border-default`.
 15. FilterChip and Badge are restricted to compact status, filters, and tags

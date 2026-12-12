@@ -2,23 +2,22 @@ import { useEffect, useRef } from "react";
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { choiceHint } from "./choice-hint";
-import { FormGroup } from "./form";
 
 /** The colors a choice list needs. Each app passes its own theme, so the list stays theme-free. */
 export type ChoiceListColors = {
   foreground: string;
   mutedForeground: string;
   primary: string;
-  card: string;
   border: string;
 };
 
 export type ChoiceOption<T extends string = string> = {
   id: T;
   name: string;
+  /** The second line, under the name. */
   note?: string;
-  /** A third, quieter line under the note, for a fact about the choice such as its price. */
-  detail?: string;
+  /** A short figure on the name's line, such as a price. Shown in tabular numbers. */
+  value?: string;
 };
 
 export interface ChoiceListProps<T extends string = string> {
@@ -28,9 +27,14 @@ export interface ChoiceListProps<T extends string = string> {
   colors: ChoiceListColors;
   accessibilityLabel?: string;
   testIDPrefix?: string;
-  /** Where the check mark sits. Trailing is the default. */
-  checkPosition?: "leading" | "trailing";
 }
+
+const CHECK_WIDTH = 20;
+const LINE_GAP = 12;
+const ROW_PADDING = 16;
+
+/** How far in from the list's right edge the `value` column ends: row padding, the check's slot and the gap. */
+export const VALUE_COLUMN_INSET = ROW_PADDING + CHECK_WIDTH + LINE_GAP;
 
 /**
  * The check on a selected row. It is always mounted in a fixed slot, so the labels never shift, and
@@ -66,7 +70,12 @@ function Check({ selected, color }: { selected: boolean; color: string }) {
   );
 }
 
-/** A group of single-choice rows: a name, an optional note, and a check on the selected one. */
+/**
+ * A group of single-choice rows. Each row is two lines: the name, its `value` and a check on the
+ * first, the `note` on the second. The group has one bordered container and nothing is drawn around
+ * the individual rows: hairlines separate them, and the selected row shows a check and a value in
+ * full strength.
+ */
 export function ChoiceList<T extends string>({
   options,
   selectedId,
@@ -74,17 +83,15 @@ export function ChoiceList<T extends string>({
   colors,
   accessibilityLabel,
   testIDPrefix,
-  checkPosition = "trailing",
 }: ChoiceListProps<T>) {
   return (
-    <FormGroup
-      colors={colors}
+    <View
       accessibilityRole="radiogroup"
       accessibilityLabel={accessibilityLabel}
+      style={[styles.group, { borderColor: colors.border }]}
     >
       {options.map((option, index) => {
         const selected = option.id === selectedId;
-        const check = <Check selected={selected} color={colors.primary} />;
         return (
           <Pressable
             key={option.id}
@@ -102,39 +109,42 @@ export function ChoiceList<T extends string>({
               },
             ]}
           >
-            {checkPosition === "leading" ? check : null}
-            <View style={styles.text}>
+            <View style={styles.line}>
               <Text style={[styles.name, { color: colors.foreground }]}>{option.name}</Text>
-              {option.note ? (
-                <Text style={[styles.note, { color: colors.mutedForeground }]}>{option.note}</Text>
-              ) : null}
-              {option.detail ? (
-                <Text style={[styles.detail, { color: colors.mutedForeground }]}>
-                  {option.detail}
+              {option.value ? (
+                <Text
+                  style={[
+                    styles.value,
+                    { color: selected ? colors.foreground : colors.mutedForeground },
+                  ]}
+                >
+                  {option.value}
                 </Text>
               ) : null}
+              <Check selected={selected} color={colors.primary} />
             </View>
-            {checkPosition === "trailing" ? check : null}
+            {option.note ? (
+              <Text style={[styles.note, { color: colors.mutedForeground }]}>{option.note}</Text>
+            ) : null}
           </Pressable>
         );
       })}
-    </FormGroup>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  group: { borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, overflow: "hidden" },
   row: {
-    alignItems: "center",
-    flexDirection: "row",
-    gap: 12,
+    gap: 1,
     minHeight: 52,
-    paddingHorizontal: 16,
+    paddingHorizontal: ROW_PADDING,
     paddingVertical: 12,
   },
-  text: { flex: 1, gap: 2 },
-  name: { fontSize: 16, fontWeight: "600" },
+  line: { alignItems: "center", flexDirection: "row", gap: LINE_GAP },
+  name: { flex: 1, fontSize: 16, fontWeight: "600" },
+  value: { fontSize: 13, fontVariant: ["tabular-nums"] },
   note: { fontSize: 13 },
-  detail: { fontSize: 12, opacity: 0.8 },
-  checkSlot: { width: 20, alignItems: "center" },
+  checkSlot: { width: CHECK_WIDTH, alignItems: "center" },
   check: { fontSize: 17, fontWeight: "700" },
 });

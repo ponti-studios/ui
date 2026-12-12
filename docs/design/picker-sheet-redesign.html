@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picker sheet redesign</title>
+<style>
+  :root {
+    --page: #f4f2ee; --sheet: #f7f5f0; --card: #ffffff; --text: #1d1c1a; --muted: #6b6963; --faint: #9a978f;
+    --hair: rgba(0, 0, 0, 0.09); --accent: #2f6f5e; --wash: rgba(47, 111, 94, 0.1); --press: rgba(0, 0, 0, 0.05); --scrim: rgba(0, 0, 0, 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #151413; --sheet: #1c1b19; --card: #262523; --text: #efede8; --muted: #a3a099; --faint: #77746d;
+      --hair: rgba(255, 255, 255, 0.09); --accent: #5fb89f; --wash: rgba(95, 184, 159, 0.14); --press: rgba(255, 255, 255, 0.06); --scrim: rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 32px 0 10px; }
+  .stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 640px) { .stage { grid-template-columns: 1fr; } }
+  .cap { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .phone { position: relative; height: 560px; border-radius: 22px; overflow: hidden; background: var(--page); border: 0.5px solid var(--hair); }
+  .app { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .orb { width: 54px; height: 54px; border-radius: 14px; background: #c8362d; }
+  .scrim { position: absolute; inset: 0; background: var(--scrim); }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sheet); border-radius: 22px 22px 0 0; padding: 0 20px 28px; transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .sheet.off { transform: translateY(105%); }
+  .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--hair); margin: 8px auto 0; }
+  .ttl { font-family: Georgia, serif; font-size: 22px; font-weight: 600; }
+  .note { font-size: 13px; color: var(--muted); line-height: 18px; margin-top: 1px; }
+  .name { font-size: 16px; font-weight: 600; line-height: 22px; }
+
+  .old .sheet { height: 390px; }
+  .old .hd { display: flex; align-items: center; justify-content: space-between; padding: 14px 0 10px; }
+  .old .x { width: 36px; height: 36px; border-radius: 12px; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .old .colcap { font-size: 11px; color: var(--muted); text-align: right; padding: 4px 52px 4px 0; }
+  .old .card { background: var(--card); border-radius: 12px; overflow: hidden; }
+  .old .r { padding: 9px 14px; border-top: 0.5px solid var(--hair); }
+  .old .r:first-child { border-top: 0; }
+  .old .r.on { background: var(--wash); }
+  .old .l { display: flex; gap: 10px; align-items: center; }
+  .old .name { flex: 1; font-size: 14px; }
+  .old .p { font-size: 12px; color: var(--muted); }
+  .old .c { width: 16px; text-align: center; color: var(--accent); font-weight: 700; }
+
+  .new .hd { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 0 10px; }
+  .new .colcap { font-size: 11px; color: var(--muted); margin-right: 48px; }
+  .new .list { border: 0.5px solid var(--hair); border-radius: 14px; overflow: hidden; }
+  .new .r { display: block; width: 100%; text-align: left; border: 0; border-top: 0.5px solid var(--hair); background: transparent; color: inherit; font: inherit; padding: 12px 16px; cursor: pointer; }
+  .new .r:first-child { border-top: 0; }
+  .new .r:active { background: var(--press); }
+  .new .l { display: flex; gap: 12px; align-items: center; }
+  .new .name { flex: 1; min-width: 0; }
+  .new .p { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .new .on .p { color: var(--text); }
+  .new .c { width: 20px; text-align: center; color: var(--accent); font-size: 17px; font-weight: 700; }
+  .bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 36px; }
+  .bar button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 0.5px solid var(--hair); background: var(--card); color: var(--text); cursor: pointer; }
+
+  ul { margin: 0; padding-left: 20px; font-size: 15px; }
+  li { margin: 4px 0; }
+  code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--press); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Picker sheet redesign</h1>
+  <p class="sub">The whole sheet, not just the list. Left is how it was. Right is built in ui: tap a row and the sheet closes.</p>
+
+  <div class="stage">
+    <section class="old">
+      <p class="cap">Before</p>
+      <div class="phone"><div class="app"><div class="orb"></div></div><div class="scrim"></div>
+        <div class="sheet"><div class="grab"></div>
+          <div class="hd"><span class="ttl">Reply model</span><span class="x">✕</span></div>
+          <div class="colcap">in · out /1M</div>
+          <div class="card" id="old"></div>
+        </div>
+      </div>
+    </section>
+    <section class="new">
+      <p class="cap">After, tap a row</p>
+      <div class="phone"><div class="app"><div class="orb"></div></div><div class="scrim"></div>
+        <div class="sheet" id="sheet"><div class="grab"></div>
+          <div class="hd"><span class="ttl">Reply model</span><span class="colcap">in · out /1M</span></div>
+          <div class="list" id="new" role="radiogroup" aria-label="Reply model"></div>
+        </div>
+      </div>
+      <div class="bar"><span id="status">Sheet open</span><button id="again" style="display: none">Open again</button></div>
+    </section>
+  </div>
+
+  <h2>What changed</h2>
+  <ul>
+    <li>No close button. The grabber, swipe down and tapping outside dismiss it, and picking a row closes it too.</li>
+    <li>The title and the "in · out /1M" caption share one line, with the caption over the price column.</li>
+    <li>The list has one bordered container. The rows inside have no borders of their own, just hairlines between them.</li>
+    <li>Each row is two lines: name, price and check, then the description. Selection is a check and a full-strength price.</li>
+    <li>The sheet is as tall as its contents, with no empty space under the last row.</li>
+  </ul>
+
+  <h2>API in ui</h2>
+  <ul>
+    <li><code>ChoiceOption.value</code> is the trailing figure, and <code>valueLabel</code> on a picker is the one caption.</li>
+    <li>Removed: <code>renderClose</code>, <code>CloseButton</code>, <code>CloseControlProps</code>, <code>detail</code>, <code>checkPosition</code> and <code>card</code> in the colors.</li>
+    <li>Picking calls <code>onSelect</code>, then <code>onClose</code> after 350 ms.</li>
+  </ul>
+</main>
+<script>
+  var models = [
+    ["Claude Haiku 5.5", "Anthropic · the default, quickest to start", "$0.10 · $0.50"],
+    ["GPT-6 Luna", "OpenAI", "$0.10 · $0.50"],
+    ["DeepSeek V4.1 Flash", "DeepSeek · offers new angles", "$0.14 · $0.42"],
+    ["Muse Glimmer 30B", "Meta · thinks briefly", "$0.30 · $1.20"],
+    ["GLM 4.7 Flash", "Z.ai · cheapest", "$0.06 · $0.40"]
+  ];
+  var selected = 0;
+  document.getElementById("old").innerHTML = models.map(function (m, i) {
+    return '<div class="r' + (i === 0 ? " on" : "") + '"><div class="l"><span class="name">' + m[0] + '</span><span class="p">' + m[2] +
+      '</span><span class="c">' + (i === 0 ? "✓" : "") + '</span></div><div class="note">' + m[1] + "</div></div>";
+  }).join("");
+  var list = document.getElementById("new");
+  var sheet = document.getElementById("sheet");
+  var status = document.getElementById("status");
+  var again = document.getElementById("again");
+  function draw() {
+    list.innerHTML = models.map(function (m, i) {
+      var on = i === selected;
+      return '<button class="r' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-i="' + i + '"><div class="l"><span class="name">' + m[0] +
+        '</span><span class="p">' + m[2] + '</span><span class="c">' + (on ? "✓" : "") + '</span></div><div class="note">' + m[1] + "</div></button>";
+    }).join("");
+  }
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) { return; }
+    selected = Number(b.dataset.i);
+    draw();
+    status.textContent = "Picked " + models[selected][0];
+    setTimeout(function () { sheet.classList.add("off"); again.style.display = "inline-block"; }, 350);
+  });
+  again.addEventListener("click", function () {
+    sheet.classList.remove("off");
+    again.style.display = "none";
+    status.textContent = "Sheet open";
+  });
+  draw();
+</script>
+</body>
+</html>

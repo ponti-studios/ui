@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.7.0](https://github.com/ponti-studios/ui/compare/ui-v6.6.0...ui-v6.7.0) (2026-12-12)
+
+
+### Features
+
+* **native:** add a detail line to ChoiceList rows ([#104](https://github.com/ponti-studios/ui/issues/104)) ([714efa1](https://github.com/ponti-studios/ui/commit/714efa133c9d2a860171bc2e0346b3542f6e8078))
+
 ## [6.6.0](https://github.com/ponti-studios/ui/compare/ui-v6.5.0...ui-v6.6.0) (2026-12-10)
 
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [7.0.0](https://github.com/ponti-studios/ui/compare/ui-v6.7.0...ui-v7.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* **native:** ChoiceOption `detail` is now `note` plus `value`; `valueLabel` is the one column caption. Removed `checkPosition`, `renderClose`, `CloseButton`, `CloseControlProps` and `card` in ChoiceListColors. ChoicePickerView and ChoicePicker now call onClose after onSelect.
+
+### Features
+
+* **native:** redesign the picker sheet ([#106](https://github.com/ponti-studios/ui/issues/106)) ([327ba2d](https://github.com/ponti-studios/ui/commit/327ba2d157188ca9f51d85e0ea819fcca70871fa))
+
 ## [6.7.0](https://github.com/ponti-studios/ui/compare/ui-v6.6.0...ui-v6.7.0) (2026-12-12)
 
 

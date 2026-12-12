@@ -30,11 +30,9 @@ export {
   ChoicePicker,
   ChoicePickerBody,
   ChoicePickerView,
-  CloseButton,
   PickerHeader,
   type ChoicePickerColors,
   type ChoicePickerContent,
-  type CloseControlProps,
 } from "./choice-picker";
 export { FormFooter, FormGroup, type FormColors } from "./form";
 export { useReducedMotion } from "./use-reduced-motion";

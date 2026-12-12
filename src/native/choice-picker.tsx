@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Animated,
   Easing,
@@ -11,71 +11,63 @@ import {
   type TextStyle,
 } from "react-native";
 
-import { ChoiceList, type ChoiceListColors, type ChoiceOption } from "./choice-list";
+import {
+  ChoiceList,
+  VALUE_COLUMN_INSET,
+  type ChoiceListColors,
+  type ChoiceOption,
+} from "./choice-list";
 import { FormFooter } from "./form";
 
 export type ChoicePickerColors = ChoiceListColors & { background: string };
 
-/** What the close control needs from the picker: where a tap goes and what it is called. */
-export interface CloseControlProps {
-  onPress: () => void;
-  label: string;
-}
-
 /** What every picker needs to say and do, whether it sits in a sheet of its own or inside one. */
 export interface ChoicePickerContent<T extends string = string> {
   title: string;
-  /** The accessibility label of the corner close button. */
+  /** What a screen reader calls the dismiss area behind the sheet. */
   closeLabel: string;
   choices: readonly ChoiceOption<T>[];
   selected: T;
-  /** Tapping a row picks it. The picker stays open, so the person can see the change. */
+  /** Tapping a row picks it, then the picker closes after a beat so the check is seen. */
   onSelect: (id: T) => void;
   footer?: string;
+  /** One caption on the title's line, over the choices' `value` column, for example "in · out /1M". */
+  valueLabel?: string;
   colors: ChoicePickerColors;
   /** Lets an app set its own title face. Defaults to the body face. */
   titleStyle?: TextStyle;
-  /** Lets an app draw its own close control (for example, a glass one). Defaults to a plain circle. */
-  renderClose?: (props: CloseControlProps) => ReactNode;
   testIDPrefix?: string;
 }
 
-/** The round ✕ in the top corner. Its fill is a translucent wash, so it reads on light and dark. */
-export function CloseButton({
-  onPress,
-  label,
-  foreground,
-}: CloseControlProps & { foreground: string }) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      hitSlop={8}
-      style={styles.closeCircle}
-    >
-      <Text style={[styles.closeGlyph, { color: foreground }]}>✕</Text>
-    </Pressable>
+/** How long the check stays on screen after a pick, before the picker closes. */
+const PICK_CLOSE_DELAY_MS = 350;
+
+/** Picks a row, then closes after a beat. The pending close is dropped if the picker goes away. */
+function usePickAndClose<T extends string>(onSelect: (id: T) => void, onClose: () => void) {
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  return useCallback(
+    (id: T) => {
+      onSelect(id);
+      clearTimeout(timer.current);
+      timer.current = setTimeout(onClose, PICK_CLOSE_DELAY_MS);
+    },
+    [onSelect, onClose],
   );
 }
 
-/** The title and the corner close control, the top of every picker. */
+/** The title, with the value column's caption on the same line. The top of every picker. */
 export function PickerHeader({
   title,
-  closeLabel,
-  onClose,
+  valueLabel,
   colors,
   titleStyle,
-  renderClose,
 }: {
   title: string;
-  closeLabel: string;
-  onClose: () => void;
-  colors: Pick<ChoicePickerColors, "foreground">;
+  valueLabel?: string;
+  colors: Pick<ChoicePickerColors, "foreground" | "mutedForeground">;
   titleStyle?: TextStyle;
-  renderClose?: (props: CloseControlProps) => ReactNode;
 }) {
-  const close = { onPress: onClose, label: closeLabel };
   return (
     <View style={styles.header}>
       <Text
@@ -84,7 +76,15 @@ export function PickerHeader({
       >
         {title}
       </Text>
-      {renderClose ? renderClose(close) : <CloseButton {...close} foreground={colors.foreground} />}
+      {valueLabel ? (
+        <Text
+          accessible={false}
+          numberOfLines={1}
+          style={[styles.valueLabel, { color: colors.mutedForeground }]}
+        >
+          {valueLabel}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -109,7 +109,6 @@ export function ChoicePickerBody<T extends string>({
         selectedId={selected}
         onSelect={onSelect}
         colors={colors}
-        checkPosition="leading"
         accessibilityLabel={title}
         testIDPrefix={testIDPrefix}
       />
@@ -126,20 +125,19 @@ export function ChoicePickerView<T extends string>({
   onClose,
   ...content
 }: ChoicePickerContent<T> & { onClose: () => void }) {
+  const onSelect = usePickAndClose(content.onSelect, onClose);
   return (
     <View style={styles.inline}>
       <PickerHeader
         title={content.title}
-        closeLabel={content.closeLabel}
-        onClose={onClose}
+        valueLabel={content.valueLabel}
         colors={content.colors}
         titleStyle={content.titleStyle}
-        renderClose={content.renderClose}
       />
       <ChoicePickerBody
         choices={content.choices}
         selected={content.selected}
-        onSelect={content.onSelect}
+        onSelect={onSelect}
         footer={content.footer}
         colors={content.colors}
         title={content.title}
@@ -153,14 +151,16 @@ const SLIDE_DISTANCE = 480;
 
 /**
  * A bottom sheet of a few named options, on its own. It is only as tall as its contents (up to most
- * of the screen), slides up over a dimmed backdrop, and slides back down on close. Tapping the
- * backdrop or the close control closes it. Thames uses this; Omiro uses ChoicePickerView inside its settings sheet.
+ * of the screen), slides up over a dimmed backdrop, and slides back down on close. There is no
+ * close button: picking a row closes it, and so does tapping the backdrop. Thames uses this; Omiro
+ * uses ChoicePickerView inside its settings sheet.
  */
 export function ChoicePicker<T extends string>({
   visible,
   onClose,
   ...content
 }: ChoicePickerContent<T> & { visible: boolean; onClose: () => void }) {
+  const onSelect = usePickAndClose(content.onSelect, onClose);
   // Stays mounted while the sheet slides out, then unmounts.
   const [mounted, setMounted] = useState(visible);
   const progress = useRef(new Animated.Value(0)).current;
@@ -219,14 +219,16 @@ export function ChoicePicker<T extends string>({
             },
           ]}
         >
+          <View
+            style={[styles.grabber, { backgroundColor: content.colors.border }]}
+            accessible={false}
+          />
           <View style={styles.modalHeader}>
             <PickerHeader
               title={content.title}
-              closeLabel={content.closeLabel}
-              onClose={onClose}
+              valueLabel={content.valueLabel}
               colors={content.colors}
               titleStyle={content.titleStyle}
-              renderClose={content.renderClose}
             />
           </View>
           {/* The content sizes the sheet. Only a long list scrolls, inside the sheet's maximum height. */}
@@ -234,7 +236,7 @@ export function ChoicePicker<T extends string>({
             <ChoicePickerBody
               choices={content.choices}
               selected={content.selected}
-              onSelect={content.onSelect}
+              onSelect={onSelect}
               footer={content.footer}
               colors={content.colors}
               title={content.title}
@@ -264,25 +266,18 @@ const styles = StyleSheet.create({
     maxHeight: "85%",
     paddingBottom: 34,
   },
-  inline: { gap: 12 },
-  modalHeader: { paddingHorizontal: 24, paddingTop: 22 },
+  inline: { gap: 0 },
+  grabber: { alignSelf: "center", borderRadius: 2, height: 4, marginTop: 8, width: 36 },
+  modalHeader: { paddingHorizontal: 24, paddingTop: 14 },
   header: {
-    paddingBottom: 12,
+    paddingBottom: 10,
     flexDirection: "row",
-    alignItems: "center",
+    alignItems: "baseline",
     justifyContent: "space-between",
     gap: 12,
   },
   title: { flexShrink: 1, fontSize: 24, fontWeight: "600", letterSpacing: -0.3 },
-  closeCircle: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "rgba(127, 127, 127, 0.18)",
-  },
-  closeGlyph: { fontSize: 13, fontWeight: "700" },
+  valueLabel: { fontSize: 11, marginRight: VALUE_COLUMN_INSET },
   body: { gap: 16 },
   scroll: { flexGrow: 0, flexShrink: 1 },
   content: { paddingHorizontal: 24, paddingBottom: 8 },

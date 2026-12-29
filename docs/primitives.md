@@ -48,8 +48,9 @@ elevation levels, or new color values inline.
 
 ### Label
 
-- **Style:** `--text-sm`, `font-medium`, `leading-none`, `--text-primary`.
+- **Style:** `--text-muted-foreground`, `font-mono`, 11px / 16px, `tracking-[0.12em]`, uppercase — the quiet eyebrow label used above form fields.
 - **States:** `peer-disabled` (reduced opacity, `cursor-not-allowed`).
+- **Usage:** `TextField`, `FilterSelect` and range `DatePicker` labels all use the same style; field controls sit below their label with a 6px gap and keep their own rounded corners.
 
 ### Avatar
 

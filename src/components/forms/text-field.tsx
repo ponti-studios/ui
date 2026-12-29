@@ -2,8 +2,8 @@
 
 import * as React from "react";
 
-import { cn } from "../../lib/utils";
 import { Input } from "./input";
+import { Label } from "./label";
 import type { TextFieldBaseProps, TextFieldType } from "./text-field.types";
 
 interface TextFieldProps extends Omit<React.ComponentProps<"input">, "type">, TextFieldBaseProps {
@@ -44,7 +44,7 @@ function TextField({
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="text-foreground text-sm font-medium">
+        <Label htmlFor={inputId}>
           {label}
           {inputProps.required ? (
             <>
@@ -54,7 +54,7 @@ function TextField({
               <span className="sr-only"> (required)</span>
             </>
           ) : null}
-        </label>
+        </Label>
       )}
       <Input
         id={inputId}

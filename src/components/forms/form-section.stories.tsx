@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { useState } from "react";
 
 import { FormSection } from "./form-section";
@@ -41,6 +41,7 @@ export const Default: Story = {
     const picker = canvas.getByRole("button", { name: /Priority/ });
     await userEvent.click(picker);
     await userEvent.click(await within(document.body).findByRole("menuitem", { name: /High/ }));
+    await waitFor(() => expect(within(document.body).queryByRole("menu")).not.toBeInTheDocument());
   },
 };
 
@@ -70,5 +71,7 @@ export const MultiPicker: Story = {
     await expect(canvas.getByRole("button", { name: /Priorities/ })).toHaveTextContent(
       "2 selected",
     );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(within(document.body).queryByRole("menu")).not.toBeInTheDocument());
   },
 };

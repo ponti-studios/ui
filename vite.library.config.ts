@@ -7,6 +7,7 @@ const externalPackages = [
   "class-variance-authority",
   "clsx",
   "lucide-react",
+  "motion",
   "react",
   "react-dom",
   "react-native",

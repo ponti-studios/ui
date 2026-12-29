@@ -35,13 +35,21 @@ function DropdownMenuTrigger({
 function DropdownMenuContent({
   className,
   sideOffset = 4,
+  align,
+  side,
   children,
   ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Popup> & { sideOffset?: number }) {
+}: React.ComponentProps<typeof DropdownMenuPrimitive.Popup> & {
+  sideOffset?: number;
+  align?: "start" | "center" | "end";
+  side?: "top" | "right" | "bottom" | "left";
+}) {
   return (
     <DropdownMenuPrimitive.Portal>
       <DropdownMenuPrimitive.Backdrop className="ui-mobile-sheet-backdrop" />
       <DropdownMenuPrimitive.Positioner
+        align={align}
+        side={side}
         className="ui-mobile-sheet-positioner"
         sideOffset={sideOffset}
       >

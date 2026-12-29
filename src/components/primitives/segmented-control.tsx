@@ -47,7 +47,7 @@ export function SegmentedControl({
       defaultValue={defaultValue}
       onValueChange={onValueChange}
       className={cn(
-        "border-border bg-card inline-flex items-center gap-0.5 rounded-xl border p-0.5",
+        "border-border bg-muted inline-flex items-center gap-0.5 rounded-full border p-1",
         className,
       )}
     >
@@ -60,7 +60,7 @@ export function SegmentedControl({
             option.ariaLabel ?? (typeof option.label === "string" ? option.label : option.value)
           }
           className={cn(
-            "text-muted-foreground hover:text-foreground rounded-xl px-4 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors",
+            "text-muted-foreground hover:text-foreground rounded-full px-3.5 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors",
             "data-pressed:bg-primary data-pressed:text-primary-foreground",
             "focus-visible:outline-ring focus-visible:outline-2 focus-visible:outline-offset-2",
             "data-disabled:pointer-events-none data-disabled:opacity-50",

@@ -1,5 +1,16 @@
 # Changelog
 
+## [8.0.0](https://github.com/ponti-studios/ui/compare/ui-v7.1.0...ui-v8.0.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* Progress, SurfacePanel, SectionIntro, EmptyState, SegmentedControl and form field styling now follow the Hominem design variants.
+
+### Features
+
+* adopt Hominem design components ([#110](https://github.com/ponti-studios/ui/issues/110)) ([c2ab8dc](https://github.com/ponti-studios/ui/commit/c2ab8dcd138d3ec4d59cbc34382e73b23bfa6c17))
+
 ## [7.1.0](https://github.com/ponti-studios/ui/compare/ui-v7.0.0...ui-v7.1.0) (2026-12-29)
 
 

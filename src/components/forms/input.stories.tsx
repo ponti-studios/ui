@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 
 import { inputTypeOptions } from "../../storybook/options";
 import { Input } from "./input";
+import { Label } from "./label";
 
 const meta = {
   title: "Forms/Input",
@@ -39,9 +40,7 @@ export const Default: Story = {
 export const WithLabel: Story = {
   render: () => (
     <div className="flex w-72 flex-col gap-2">
-      <label htmlFor="email" className="text-foreground text-sm leading-none font-medium">
-        Email
-      </label>
+      <Label htmlFor="email">Email</Label>
       <Input id="email" type="email" placeholder="you@example.com" />
     </div>
   ),

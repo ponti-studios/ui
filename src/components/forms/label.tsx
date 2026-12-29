@@ -4,6 +4,9 @@ import * as React from "react";
 
 import { cn } from "../../lib/utils";
 
+const labelClassName =
+  "text-muted-foreground font-mono text-[11px] leading-4 font-normal tracking-[0.12em] uppercase select-none";
+
 function Label({ className, ...props }: React.ComponentProps<"label">) {
   return (
     // Association happens at usage (htmlFor or wrapping); the wrapper
@@ -12,7 +15,7 @@ function Label({ className, ...props }: React.ComponentProps<"label">) {
     <label
       data-slot="label"
       className={cn(
-        "text-sm leading-none font-medium select-none",
+        labelClassName,
         "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
         "group-has-disabled:cursor-not-allowed group-has-disabled:opacity-50",
         className,
@@ -22,4 +25,4 @@ function Label({ className, ...props }: React.ComponentProps<"label">) {
   );
 }
 
-export { Label };
+export { Label, labelClassName };

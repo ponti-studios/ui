@@ -51,7 +51,8 @@ export interface RangeDatePickerProps extends DatePickerBaseProps {
 
 export type DatePickerProps = SingleDatePickerProps | RangeDatePickerProps;
 
-const LABEL_CLASS = "text-foreground text-sm font-medium";
+const LABEL_CLASS =
+  "text-muted-foreground font-mono text-[11px] leading-4 font-normal tracking-[0.12em] uppercase";
 const REQUIRED_CLASS = "after:text-destructive-text after:ml-0.5 after:content-['*']";
 // The whole field is one bordered line, so the box carries focus, error and disabled looks.
 const FIELD_CLASS =

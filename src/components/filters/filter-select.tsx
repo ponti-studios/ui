@@ -5,6 +5,7 @@ import { useId, useMemo } from "react";
 import { cn } from "../../lib/utils";
 import { useUiText } from "../../translations/ui-provider";
 import { Spinner } from "../feedback/spinner";
+import { Label } from "../forms/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../forms/select";
 
 export interface FilterSelectOption {
@@ -48,7 +49,7 @@ export function FilterSelect({
 
   return (
     <div className={cn("space-y-2 min-w-36", className)}>
-      <label htmlFor={selectId}>{label}</label>
+      <Label htmlFor={selectId}>{label}</Label>
       <Select value={value} onValueChange={onChange} items={items}>
         <SelectTrigger id={selectId} disabled={disabled} aria-label={label} className="w-full">
           <SelectValue placeholder={placeholder} />

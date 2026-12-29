@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.0.1](https://github.com/ponti-studios/ui/compare/ui-v8.0.0...ui-v8.0.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **build:** externalize motion from the library bundle ([#112](https://github.com/ponti-studios/ui/issues/112)) ([3f4e5c2](https://github.com/ponti-studios/ui/commit/3f4e5c23905cd20e692ec031a144ca10c4f89c9c))
+
 ## [8.0.0](https://github.com/ponti-studios/ui/compare/ui-v7.1.0...ui-v8.0.0) (2026-12-29)
 
 

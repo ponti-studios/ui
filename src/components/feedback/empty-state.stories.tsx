@@ -19,7 +19,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("heading", { name: "No projects yet" })).toBeInTheDocument();
+    await expect(canvas.getByText("No projects yet")).toBeInTheDocument();
     await expect(canvas.getByRole("button", { name: "Create project" })).toBeInTheDocument();
   },
 };

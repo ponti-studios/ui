@@ -1,4 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
+
+import { PageHeader } from "./page-header";
 
 export interface SectionIntroProps {
   eyebrow?: ReactNode;
@@ -8,24 +12,18 @@ export interface SectionIntroProps {
 }
 
 /**
- * Page-level heading composition: eyebrow label, title, description, and an
- * optional trailing actions slot.
+ * Page-level heading composition: optional eyebrow, title, description, and
+ * an optional trailing actions slot. Uses the shared PageHeader title scale.
  */
 export function SectionIntro({ eyebrow, title, description, actions }: SectionIntroProps) {
   return (
-    <div className="flex items-start justify-between gap-6">
-      <div className="min-w-0 flex-1">
-        {eyebrow ? (
-          <div className="text-muted-foreground mb-3 text-[11px] font-medium tracking-[0.18em] uppercase">
-            {eyebrow}
-          </div>
-        ) : null}
-        <div className="space-y-3">
-          <h1 className="text-2xl text-foreground font-semibold tracking-tight">{title}</h1>
-          {description ? <p className="text-muted-foreground text-sm">{description}</p> : null}
+    <div>
+      {eyebrow ? (
+        <div className="text-muted-foreground mb-2 font-mono text-[11px] tracking-[0.16em] uppercase">
+          {eyebrow}
         </div>
-      </div>
-      {actions ? <div className="shrink-0">{actions}</div> : null}
+      ) : null}
+      <PageHeader actions={actions} description={description} title={title} />
     </div>
   );
 }

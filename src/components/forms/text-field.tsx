@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { cn } from "../../lib/utils";
 import { Input } from "./input";
 import { Label } from "./label";
 import type { TextFieldBaseProps, TextFieldType } from "./text-field.types";
@@ -13,10 +14,6 @@ interface TextFieldProps extends Omit<React.ComponentProps<"input">, "type">, Te
 /**
  * TextField — composed input with label, helper text, and error state.
  * Replaces raw `<input>` + `<label>` + error span patterns in feature code.
- *
- * @example
- * <TextField label="Email" type="email" error={errors.email?.message} />
- * <TextField label="Search" type="search" helpText="Press Enter to search" />
  */
 function TextField({
   id,
@@ -37,7 +34,13 @@ function TextField({
 
   if (!label && !helpText && !error && !warning) {
     return (
-      <Input id={inputId} className={className} disabled={disabled} type={type} {...inputProps} />
+      <Input
+        id={inputId}
+        className={cn("h-10 rounded-lg", className)}
+        disabled={disabled}
+        type={type}
+        {...inputProps}
+      />
     );
   }
 
@@ -58,7 +61,7 @@ function TextField({
       )}
       <Input
         id={inputId}
-        className={className}
+        className={cn("h-10 rounded-lg", className)}
         disabled={disabled}
         type={type}
         aria-describedby={
@@ -69,15 +72,15 @@ function TextField({
         {...inputProps}
       />
       {error ? (
-        <p id={errorId} role="alert" className="text-destructive-text text-sm">
+        <p id={errorId} role="alert" className="text-destructive-text text-[13px]">
           {error}
         </p>
       ) : warning ? (
-        <p id={warningId} className="text-warning-text text-sm">
+        <p id={warningId} className="text-warning-text text-[13px]">
           {warning}
         </p>
       ) : helpText ? (
-        <p id={descriptionId} className="text-muted-foreground text-sm">
+        <p id={descriptionId} className="text-muted-foreground text-[13px]">
           {helpText}
         </p>
       ) : null}

@@ -1,7 +1,15 @@
+export { CardHeader } from "./card-header";
+export { PageContainer } from "./page-container";
+export { PageHeader } from "./page-header";
+export type { PageHeaderProps } from "./page-header";
 export { ParticleBackground } from "./particle-background";
 export type { ParticleBackgroundPalette, ParticleBackgroundProps } from "./particle-background";
 export { ScrollArea } from "./scroll-area";
 export type { ScrollAreaProps } from "./scroll-area";
+export { SectionCard } from "./section-card";
+export type { SectionCardProps } from "./section-card";
 export { SectionIntro } from "./section-intro";
 export type { SectionIntroProps } from "./section-intro";
+export { SelectionBar } from "./selection-bar";
+export { SettingsAction, SettingsList, SettingsRow } from "./settings-list";
 export { SurfacePanel } from "./surface-panel";

@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.1.0](https://github.com/ponti-studios/ui/compare/ui-v7.0.0...ui-v7.1.0) (2026-12-29)
+
+
+### Features
+
+* **forms:** restyle form field labels ([#108](https://github.com/ponti-studios/ui/issues/108)) ([5cce72b](https://github.com/ponti-studios/ui/commit/5cce72b7ffd15a0880d97897292192f7657c7f0b))
+
 ## [7.0.0](https://github.com/ponti-studios/ui/compare/ui-v6.7.0...ui-v7.0.0) (2026-12-12)
 
 

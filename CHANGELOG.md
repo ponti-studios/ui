@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.1.0](https://github.com/ponti-studios/ui/compare/ui-v8.0.1...ui-v8.1.0) (2026-12-31)
+
+
+### Features
+
+* **native:** add list primitives ([#116](https://github.com/ponti-studios/ui/issues/116)) ([e436407](https://github.com/ponti-studios/ui/commit/e43640782f3510f8379f98e5907a22a0437fcc91))
+
+
+### Bug Fixes
+
+* **stories:** settle the menu before a11y checks ([#114](https://github.com/ponti-studios/ui/issues/114)) ([e99a643](https://github.com/ponti-studios/ui/commit/e99a643896bbe057df7c17a65e161accd9152350))
+
 ## [8.0.1](https://github.com/ponti-studios/ui/compare/ui-v8.0.0...ui-v8.0.1) (2026-12-29)
 
 

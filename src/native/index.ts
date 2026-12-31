@@ -12,6 +12,7 @@ export {
   type NativeTabBarProps,
   type NativeTabItem,
 } from "./components";
+export { NativeList, NativeListRow, type NativeListProps, type NativeListRowProps } from "./list";
 export {
   NativeThemeProvider,
   useNativeTheme,

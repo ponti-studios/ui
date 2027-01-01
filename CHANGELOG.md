@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.1.1](https://github.com/ponti-studios/ui/compare/ui-v8.1.0...ui-v8.1.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **native:** use point line heights in list rows ([#117](https://github.com/ponti-studios/ui/issues/117)) ([78ace02](https://github.com/ponti-studios/ui/commit/78ace02ff522d8b6601095deca81e344f0dcf847))
+
 ## [8.1.0](https://github.com/ponti-studios/ui/compare/ui-v8.0.1...ui-v8.1.0) (2026-12-31)
 
 

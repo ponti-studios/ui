@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.2.0](https://github.com/ponti-studios/ui/compare/ui-v8.1.1...ui-v8.2.0) (2027-01-01)
+
+
+### Features
+
+* **tokens:** document numeric typography usage ([#120](https://github.com/ponti-studios/ui/issues/120)) ([985c457](https://github.com/ponti-studios/ui/commit/985c4579710cbf682532660f2ab90b91cb091f33))
+
 ## [8.1.1](https://github.com/ponti-studios/ui/compare/ui-v8.1.0...ui-v8.1.1) (2027-01-01)
 
 

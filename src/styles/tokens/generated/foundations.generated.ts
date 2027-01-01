@@ -84,6 +84,18 @@ export default {
       "Courier New",
       "monospace",
     ],
+    numeric: [
+      "Geist Pixel Square",
+      "Geist Mono",
+      "ui-monospace",
+      "SFMono-Regular",
+      "Menlo",
+      "Monaco",
+      "Consolas",
+      "Liberation Mono",
+      "Courier New",
+      "monospace",
+    ],
   },
   text: {
     xs: "0.75rem",

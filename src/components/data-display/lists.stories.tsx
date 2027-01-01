@@ -66,6 +66,6 @@ export const PaginationState: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Next page" }));
-    await expect(canvas.getByText("Page 2 of 2")).toBeInTheDocument();
+    expect(canvas.getByText(/Page/)).toHaveTextContent("Page 2 of 2");
   },
 };

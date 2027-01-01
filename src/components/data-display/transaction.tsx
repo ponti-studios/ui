@@ -41,7 +41,7 @@ export function Transaction({
           </span>
         )}
       </span>
-      <span className="text-foreground shrink-0 text-right text-sm font-medium tabular-nums">
+      <span className="text-foreground shrink-0 text-right text-sm font-medium numeric">
         {amount}
       </span>
       {onSelect && (

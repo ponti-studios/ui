@@ -120,7 +120,7 @@ export function DataTable<T>({
                   className={cn(
                     dense ? "py-1.5" : "py-2.5",
                     column.align === "right" && "text-right",
-                    column.tabular !== false && "tabular-nums",
+                    column.tabular !== false && "numeric",
                     "text-foreground",
                   )}
                 >

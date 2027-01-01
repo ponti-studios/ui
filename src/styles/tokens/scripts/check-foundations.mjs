@@ -84,7 +84,12 @@ collectSourceNames(sourceTokens);
 // Font families use our own system-ui stack ordering rather than Tailwind's
 // exact default wording — every other foundation name is meant to stay
 // aligned with Tailwind's own scale, but font-* is exempt from that check.
-const brandOverrideNames = new Set(["--font-sans", "--font-serif", "--font-mono"]);
+const brandOverrideNames = new Set([
+  "--font-sans",
+  "--font-serif",
+  "--font-mono",
+  "--font-numeric",
+]);
 
 for (const [name, value] of actual) {
   if (generatedNames.has(name)) failures.push(`duplicate generated foundation variable: ${name}`);

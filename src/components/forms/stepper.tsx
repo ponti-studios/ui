@@ -46,7 +46,7 @@ function Stepper({
         <Minus className="size-3.5" />
       </Button>
       <div className="flex min-w-[3ch] flex-1 items-center justify-center px-3">
-        <span className="text-foreground text-sm font-semibold tabular-nums">
+        <span className="text-foreground text-sm font-semibold numeric">
           {format ? format(value) : value}
         </span>
       </div>

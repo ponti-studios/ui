@@ -52,7 +52,7 @@ export const Controlled: Story = {
         <Slider aria-label="Volume" value={value} onValueChange={setValue} min={0} max={100} />
         <div className="flex justify-between text-sm">
           <span className="text-muted-foreground">Volume</span>
-          <span className="font-medium tabular-nums">{value[0]}%</span>
+          <span className="font-medium numeric">{value[0]}%</span>
         </div>
       </div>
     );

@@ -30,7 +30,7 @@ export const TypeScale: Story = {
           {sizeTokens.map((token) => (
             <div key={token} className="grid grid-cols-[6rem_5rem_1fr] items-baseline gap-4 p-4">
               <span className="text-muted-foreground font-mono text-xs">text-{token}</span>
-              <span className="text-muted-foreground font-mono text-xs tabular-nums">
+              <span className="text-muted-foreground text-xs numeric">
                 {textSizes[token]}px / {textLineHeights[token]?.toFixed(2)}
               </span>
               <span
@@ -93,6 +93,19 @@ export const TypeScale: Story = {
               </span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+          Numeric figures
+        </h2>
+        <div className="border-border divide-border grid divide-y rounded-md border">
+          <div className="flex items-baseline gap-4 p-4">
+            <span className="text-muted-foreground font-mono text-xs">numeric</span>
+            <span className="numeric text-2xl font-medium">$22,061.20</span>
+            <span className="numeric text-sm">1,280.5</span>
+          </div>
         </div>
       </section>
     </main>

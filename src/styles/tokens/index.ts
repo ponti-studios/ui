@@ -38,6 +38,11 @@ export const fontFamilies = Object.fromEntries(
   Object.entries(foundations.font).map(([key, value]) => [key, value.join(", ")]),
 ) as Record<keyof typeof foundations.font, string>;
 
+/** First family name per role, for platforms such as React Native that take one font name. */
+export const fontFamilyNames = Object.fromEntries(
+  Object.entries(foundations.font).map(([key, value]) => [key, value[0]]),
+) as Record<keyof typeof foundations.font, string>;
+
 export const textSizes = Object.fromEntries(
   Object.entries(foundations.text).map(([key, value]) => [key, toPixels(value)]),
 ) as Record<keyof typeof foundations.text, number>;

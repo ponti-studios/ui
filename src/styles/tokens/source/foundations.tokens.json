@@ -88,6 +88,20 @@
         "Courier New",
         "monospace"
       ]
+    },
+    "numeric": {
+      "$value": [
+        "Geist Pixel Square",
+        "Geist Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Monaco",
+        "Consolas",
+        "Liberation Mono",
+        "Courier New",
+        "monospace"
+      ]
     }
   },
   "text": {

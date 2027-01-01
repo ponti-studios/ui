@@ -2,6 +2,7 @@ import React, { createContext, useContext, useMemo } from "react";
 import { useColorScheme, type TextStyle } from "react-native";
 import {
   colorThemes,
+  fontFamilyNames,
   fontWeights,
   radii,
   spacing,
@@ -19,6 +20,7 @@ export interface NativeTheme {
   spacing: typeof spacing;
   textSizes: typeof textSizes;
   textLineHeights: typeof textLineHeights;
+  fontFamilies: typeof fontFamilyNames;
   fontWeights: Readonly<Record<keyof typeof fontWeights, NonNullable<TextStyle["fontWeight"]>>>;
   radii: typeof radii;
 }
@@ -66,9 +68,16 @@ const NativeThemeContext = createContext<NativeTheme>({
   spacing,
   textSizes,
   textLineHeights,
+  fontFamilies: fontFamilyNames,
   fontWeights: nativeFontWeights,
   radii,
 });
+
+/** Shared numeric text style: Geist Pixel Square with tabular figures. */
+export const nativeNumericTextStyle: TextStyle = {
+  fontFamily: fontFamilyNames.numeric,
+  fontVariant: ["tabular-nums"],
+};
 
 export interface NativeThemeProviderProps {
   children: React.ReactNode;
@@ -89,6 +98,7 @@ export function NativeThemeProvider({
       spacing,
       textSizes,
       textLineHeights,
+      fontFamilies: fontFamilyNames,
       fontWeights: nativeFontWeights,
       radii,
     }),

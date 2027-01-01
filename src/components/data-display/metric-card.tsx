@@ -23,7 +23,7 @@ export function Stat({
       </p>
       <p
         className={cn(
-          "mt-1 truncate text-2xl font-semibold tabular-nums",
+          "mt-1 truncate text-2xl font-semibold numeric",
           tone === "danger" ? "text-destructive-text" : "text-foreground",
         )}
       >

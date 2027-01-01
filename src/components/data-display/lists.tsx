@@ -55,7 +55,7 @@ function RowContent({
           </p>
         ) : null}
       </div>
-      <div className="text-muted-foreground flex shrink-0 items-center gap-3 text-[13px] tabular-nums">
+      <div className="text-muted-foreground flex shrink-0 items-center gap-3 text-[13px] numeric">
         {meta}
         {trailing}
         {children}
@@ -172,7 +172,8 @@ export function ListPagination({
       {totalPages > 1 ? (
         <nav aria-label="List pagination" className="flex items-center gap-2">
           <span className="tabular-nums">
-            Page {currentPage + 1} of {totalPages}
+            Page <span className="numeric">{currentPage + 1}</span> of{" "}
+            <span className="numeric">{totalPages}</span>
           </span>
           <button
             aria-label="Previous page"

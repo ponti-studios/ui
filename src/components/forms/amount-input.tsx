@@ -39,10 +39,7 @@ export function AmountInput({
 }: AmountInputProps) {
   return (
     <div
-      className={cn(
-        "flex items-baseline justify-center text-5xl font-semibold tabular-nums",
-        className,
-      )}
+      className={cn("flex items-baseline justify-center text-5xl font-semibold numeric", className)}
       style={{ letterSpacing: "-0.02em" }}
     >
       {symbol ? (

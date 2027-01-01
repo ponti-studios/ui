@@ -49,15 +49,15 @@ export const InSurface: Story = {
       <ul className="divide-border divide-y text-sm">
         <li className="flex items-center justify-between px-5 py-3">
           <span>American Education Services</span>
-          <span className="tabular-nums">$0</span>
+          <span className="numeric">$0</span>
         </li>
         <li className="flex items-center justify-between px-5 py-3">
           <span>American Express Green</span>
-          <span className="tabular-nums">-$1,429</span>
+          <span className="numeric">-$1,429</span>
         </li>
         <li className="flex items-center justify-between px-5 py-3">
           <span>Checking</span>
-          <span className="tabular-nums">$2,310.55</span>
+          <span className="numeric">$2,310.55</span>
         </li>
       </ul>
     </div>

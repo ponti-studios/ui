@@ -61,7 +61,7 @@ const FIELD_CLASS =
   "has-[input:disabled]:opacity-50 has-[input[aria-invalid=true]]:border-destructive";
 // A date input ignores text-align, so it is sized to its text (in em, so it follows the font).
 const INPUT_CLASS =
-  "text-foreground w-[6em] min-w-0 shrink-0 appearance-none bg-transparent text-sm tabular-nums outline-none " +
+  "text-foreground w-[6em] min-w-0 shrink-0 appearance-none bg-transparent text-sm numeric outline-none " +
   "[&::-webkit-calendar-picker-indicator]:hidden disabled:cursor-not-allowed";
 
 /**

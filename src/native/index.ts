@@ -15,6 +15,7 @@ export {
 export { NativeList, NativeListRow, type NativeListProps, type NativeListRowProps } from "./list";
 export {
   NativeThemeProvider,
+  nativeNumericTextStyle,
   useNativeTheme,
   type NativeColorPreference,
   type NativeTheme,

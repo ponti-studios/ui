@@ -7,6 +7,7 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native";
+import { nativeLineHeight } from "./list-metrics";
 import { useNativeTheme } from "./theme";
 
 export interface NativeListProps {
@@ -71,7 +72,7 @@ export function NativeListRow({
   testID,
   style,
 }: NativeListRowProps) {
-  const { colors, spacing, textSizes, textLineHeights, fontWeights } = useNativeTheme();
+  const { colors, spacing, textSizes, fontWeights } = useNativeTheme();
   const content = (
     <>
       <View style={stacked ? styles.stackedText : styles.rowText}>
@@ -83,7 +84,7 @@ export function NativeListRow({
               flexShrink: 1,
               fontSize: textSizes.base,
               fontWeight: fontWeights.medium,
-              lineHeight: textLineHeights.base,
+              lineHeight: nativeLineHeight("base"),
             }}
           >
             {title}
@@ -94,7 +95,7 @@ export function NativeListRow({
             style={{
               color: colors["text-secondary"],
               fontSize: textSizes.sm,
-              lineHeight: textLineHeights.sm,
+              lineHeight: nativeLineHeight("sm"),
               marginTop: spacing["1"],
             }}
           >
@@ -110,7 +111,7 @@ export function NativeListRow({
           style={{
             color: colors["text-secondary"],
             fontSize: textSizes.lg,
-            lineHeight: textLineHeights.lg,
+            lineHeight: nativeLineHeight("lg"),
           }}
         >
           ›

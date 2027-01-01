@@ -30,7 +30,7 @@ export const TypeScale: Story = {
           {sizeTokens.map((token) => (
             <div key={token} className="grid grid-cols-[6rem_5rem_1fr] items-baseline gap-4 p-4">
               <span className="text-muted-foreground font-mono text-xs">text-{token}</span>
-              <span className="text-muted-foreground font-mono text-xs numeric">
+              <span className="text-muted-foreground text-xs numeric">
                 {textSizes[token]}px / {textLineHeights[token]?.toFixed(2)}
               </span>
               <span

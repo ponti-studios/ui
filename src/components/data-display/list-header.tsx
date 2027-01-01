@@ -32,7 +32,7 @@ export function ListHeader({ title, count, description, action, className }: Lis
             {title}
           </h2>
           {count != null ? (
-            <span className="bg-secondary text-muted-foreground shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] numeric">
+            <span className="bg-secondary text-muted-foreground shrink-0 rounded-full px-2 py-0.5 text-[11px] numeric">
               {count}
             </span>
           ) : null}

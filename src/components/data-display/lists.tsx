@@ -171,8 +171,9 @@ export function ListPagination({
       {summary ? <span>{summary}</span> : <span />}
       {totalPages > 1 ? (
         <nav aria-label="List pagination" className="flex items-center gap-2">
-          <span className="numeric">
-            Page {currentPage + 1} of {totalPages}
+          <span className="tabular-nums">
+            Page <span className="numeric">{currentPage + 1}</span> of{" "}
+            <span className="numeric">{totalPages}</span>
           </span>
           <button
             aria-label="Previous page"

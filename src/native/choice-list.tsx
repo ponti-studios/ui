@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { choiceHint } from "./choice-hint";
+import { fontFamilyNames } from "../styles/tokens";
 
 /** The colors a choice list needs. Each app passes its own theme, so the list stays theme-free. */
 export type ChoiceListColors = {
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
   },
   line: { alignItems: "center", flexDirection: "row", gap: LINE_GAP },
   name: { flex: 1, fontSize: 16, fontWeight: "600" },
-  value: { fontSize: 13, fontVariant: ["tabular-nums"] },
+  value: { fontFamily: fontFamilyNames.numeric, fontSize: 13, fontVariant: ["tabular-nums"] },
   note: { fontSize: 13 },
   checkSlot: { width: CHECK_WIDTH, alignItems: "center" },
   check: { fontSize: 17, fontWeight: "700" },

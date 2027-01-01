@@ -16,6 +16,7 @@
     "src/styles/*.css",
     "!src/styles/package.css",
     "src/styles/tokens/generated/*.css",
+    "src/styles/fonts/*",
     "scripts/create-project.mjs",
     "templates/web-vite",
     "THIRD_PARTY_NOTICES.md",

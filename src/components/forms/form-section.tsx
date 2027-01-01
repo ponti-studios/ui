@@ -62,7 +62,7 @@ function FormSectionInput({
       style={symbol ? { width: amountWidth(String(props.value ?? "")) } : props.style}
       className={cn(
         "text-foreground placeholder:text-muted-foreground min-w-0 flex-1 bg-transparent text-right text-[15px] outline-none",
-        symbol && "flex-none tabular-nums",
+        symbol && "flex-none numeric",
         className,
       )}
     />

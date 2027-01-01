@@ -27,9 +27,7 @@ export function KeyValue({ label, value, tone = "default", className }: KeyValue
       <span className="text-muted-foreground inline-flex items-center gap-2 text-[13px]">
         {label}
       </span>
-      <span className={cn("text-right text-lg font-medium tabular-nums", TONES[tone])}>
-        {value}
-      </span>
+      <span className={cn("text-right text-lg font-medium numeric", TONES[tone])}>{value}</span>
     </div>
   );
 }

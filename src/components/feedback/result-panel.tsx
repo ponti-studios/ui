@@ -33,7 +33,7 @@ function Label({ children }: { children: ReactNode }) {
 
 /** An amount or count: "$22,061.20", "38". Give it a tone when it's the one that differs. */
 function Value({ tone = "ok", children }: { tone?: Tone; children: ReactNode }) {
-  return <span className={cn("font-medium tabular-nums", toneText[tone])}>{children}</span>;
+  return <span className={cn("font-medium numeric", toneText[tone])}>{children}</span>;
 }
 
 export const ResultPanel = Object.assign(ResultPanelRoot, { Label, Value });

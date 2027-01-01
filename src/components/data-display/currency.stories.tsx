@@ -23,7 +23,7 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("-$225.70")).toHaveClass("tabular-nums");
+    await expect(canvas.getByText("-$225.70")).toHaveClass("numeric");
     await expect(canvas.getByText("€0.11")).toBeInTheDocument();
   },
 };

@@ -9,6 +9,14 @@
 @import "./animations.css";
 @import "./nokia.css";
 
+@font-face {
+  font-family: "Geist Pixel Square";
+  src: url("./fonts/geist-pixel-square-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 }
@@ -120,6 +128,14 @@
   font-weight: var(--font-weight-semibold);
   line-height: 1.15;
   letter-spacing: var(--tracking-tight);
+}
+@utility font-numeric {
+  font-family: var(--font-numeric);
+}
+@utility numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }
 @utility ref-tag {
   font-family: var(--font-mono);
@@ -377,7 +393,9 @@
 }
 
 .ui-data-value {
-  @apply text-foreground text-base font-semibold tabular-nums;
+  @apply text-foreground text-base font-semibold;
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
 }
 
 .ui-eyebrow {

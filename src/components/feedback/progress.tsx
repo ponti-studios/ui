@@ -80,9 +80,7 @@ export function Meter({ label, valueLabel, percent, description }: MeterProps) {
     <div>
       <div className="flex items-center justify-between gap-3">
         <span className="text-foreground truncate text-[13px]">{label}</span>
-        <span className="text-muted-foreground shrink-0 text-[13px] tabular-nums">
-          {valueLabel}
-        </span>
+        <span className="text-muted-foreground shrink-0 text-[13px] numeric">{valueLabel}</span>
       </div>
       <div
         className="bg-muted mt-2 h-1.5 overflow-hidden rounded-full"

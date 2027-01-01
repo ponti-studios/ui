@@ -28,9 +28,7 @@ export function PageHeader({ title, description, figure, badges, actions }: Page
       </div>
       {description ? <p className="text-muted-foreground mt-2 text-sm">{description}</p> : null}
       {figure ? (
-        <p className="text-foreground mt-4 text-5xl font-medium tracking-tight tabular-nums">
-          {figure}
-        </p>
+        <p className="text-foreground mt-4 text-5xl font-medium tracking-tight numeric">{figure}</p>
       ) : null}
       {badges ? <div className="mt-3 flex flex-wrap gap-2">{badges}</div> : null}
     </header>

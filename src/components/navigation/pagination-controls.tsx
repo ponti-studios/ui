@@ -32,7 +32,7 @@ export function PaginationControls({
       >
         <ChevronLeft className="size-4" aria-hidden />
       </Button>
-      <span className="min-w-20 px-3 text-center text-xs tabular-nums">
+      <span className="min-w-20 px-3 text-center text-xs numeric">
         {currentPage + 1} of {totalPages}
       </span>
       <Button

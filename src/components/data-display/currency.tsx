@@ -26,7 +26,7 @@ function formatterFor(currencyCode: string) {
 
 export function Currency({ amount, currencyCode, className }: CurrencyProps) {
   return (
-    <span className={cn("whitespace-nowrap tabular-nums", className)} dir="ltr">
+    <span className={cn("whitespace-nowrap numeric", className)} dir="ltr">
       {formatterFor(currencyCode).format(amount)}
     </span>
   );

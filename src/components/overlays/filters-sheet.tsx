@@ -49,7 +49,7 @@ export function FiltersSheet({
           aria-expanded={open}
           aria-label={names.length > 0 ? `Filters, ${names.length} applied` : "Filters"}
           className={cn(
-            "text-foreground hover:bg-muted focus-visible:ring-ring flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-medium tabular-nums outline-none transition-colors focus-visible:ring-2 max-sm:h-11 max-sm:min-w-11",
+            "text-foreground hover:bg-muted focus-visible:ring-ring flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-full px-2.5 text-sm font-medium numeric outline-none transition-colors focus-visible:ring-2 max-sm:h-11 max-sm:min-w-11",
             names.length > 0 && "bg-muted",
             className,
           )}

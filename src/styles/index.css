@@ -129,6 +129,7 @@
   line-height: 1.15;
   letter-spacing: var(--tracking-tight);
 }
+/* Shared numeric typography: apply to figures, amounts, counts and times. */
 @utility font-numeric {
   font-family: var(--font-numeric);
 }
